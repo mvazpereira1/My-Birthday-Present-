@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Birthday Present</title>
+<style>
+:root{--deep:#4a152b;--rose:#9e2a55;--sand:#fff1f5;--gold:#d9a66c;--ink:#361221}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fcf3f6;-webkit-tap-highlight-color:transparent}
+.hero{min-height:340px;display:flex;align-items:end;padding:28px 20px;color:white;background:linear-gradient(180deg,rgba(46,11,26,.14),rgba(46,11,26,.82)),radial-gradient(ellipse at 75% 22%,#f6c2d6 0 5%,transparent 22%),linear-gradient(155deg,#9e2a55 0%,#d87a9e 43%,#ecc6a8 44%,#6d1d3e 72%,#360c1e 100%);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -10% -65px;height:180px;background:#f2ccd8;border-radius:50% 50% 0 0;opacity:.75;transform:rotate(-5deg);pointer-events:none}
+.hero-inner{position:relative;max-width:760px;margin:auto;width:100%}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffe0ec}
+h1{font-size:clamp(38px,8vw,68px);line-height:.98;margin:13px 0 12px;font-weight:500;max-width:650px}
+.hero p{font:15px/1.6 Arial,sans-serif;max-width:500px;color:#fff6f9}
+main{max-width:680px;margin:-22px auto 50px;padding:0 16px;position:relative;z-index:2}
+.panel{background:#fffdfd;border:1px solid #efd5df;border-radius:22px;padding:25px;box-shadow:0 14px 40px rgba(74,21,43,.08);position:relative}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:2px;color:#915c71;text-transform:uppercase}
+.amount{font-size:44px;color:var(--deep);margin:8px 0 0}
+.goal{font:13px Arial,sans-serif;color:#7d646f}
+.track{height:12px;background:#f0dfe5;border-radius:20px;overflow:hidden;margin:18px 0 9px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9e2a55,#d9a66c);border-radius:20px;transition:width .35s ease}
+.row{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;color:#735763}
+.row strong{color:var(--deep)}
+h2{font-size:23px;font-weight:500;margin:26px 0 8px;color:var(--deep)}
+.note{font:14px/1.65 Arial,sans-serif;color:#705561;margin:0 0 12px}
+
+.state-input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.choice-pill{display:flex;align-items:center;justify-content:center;border:1px solid #e6cbd5;border-radius:12px;background:#fff;padding:13px 8px;color:var(--deep);font:700 15px Arial,sans-serif;text-align:center;cursor:pointer;user-select:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+
+#amt-50:checked ~ .choices label[for="amt-50"],
+#amt-100:checked ~ .choices label[for="amt-100"],
+#amt-200:checked ~ .choices label[for="amt-200"],
+#amt-500:checked ~ .choices label[for="amt-500"],
+#amt-1000:checked ~ .choices label[for="amt-1000"],
+#amt-2000:checked ~ .choices label[for="amt-2000"]{
+ background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 6px 14px rgba(74,21,43,.18)
+}
+
+label.field-label{display:block;font:12px Arial,sans-serif;color:#705561;margin:15px 0 6px}
+input[type="number"],input[type="text"],input[type="password"],select,textarea{width:100%;padding:13px;border:1px solid #e6cbd5;border-radius:10px;background:#fff;font:15px Arial,sans-serif;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(158,42,85,.12)}
+
+.pay-btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--deep);color:white;font:700 14px Arial,sans-serif;letter-spacing:.5px;text-align:center;cursor:pointer;user-select:none}
+.pay-btn:active{transform:scale(.99);background:#6b1e3e}
+
+.inline-alert{display:none;margin-top:12px;padding:13px 15px;border-radius:12px;background:#9b1c1c;color:#fff;font:700 13px/1.45 Arial,sans-serif;text-align:center}
+.inline-alert.is-visible{display:block}
+
+.payment-reveal{display:none;margin-top:24px;padding-top:20px;border-top:1px solid #efd5df}
+.payment-reveal.is-open{display:block}
+
+.privacy-banner{padding:11px 13px;border-radius:11px;background:#f9eef2;border:1px solid #ecd1dc;font:12px/1.5 Arial,sans-serif;color:#6b4857;margin:0 0 12px}
+
+.copy-notice{display:none;margin:12px 0 14px;padding:13px 15px;border-radius:12px;background:var(--rose);color:#fff;font:700 13px/1.45 Arial,sans-serif;text-align:left;box-shadow:0 6px 16px rgba(158,42,85,.18)}
+.copy-notice.is-visible{display:block}
+
+.method-card{border:1px solid #e8ced8;border-radius:14px;background:#fff;padding:15px;margin-top:12px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.method-card.is-selected{border-color:#d9a66c;background:#fff9fb;box-shadow:0 0 0 2px #d9a66c}
+.method-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.method-name{font:700 15px Arial,sans-serif;color:var(--deep);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#c84b31;display:inline-block}
+.dot.emola{background:#e07a22}
+.dot.bank{background:var(--rose)}
+.method-detail{margin:8px 0 0;font:18px/1.35 Arial,sans-serif;font-weight:700;color:var(--deep);letter-spacing:.5px;word-break:break-word}
+.method-sub{margin:5px 0 0;font:12px/1.45 Arial,sans-serif;color:#705561}
+.method-sub strong{color:var(--deep)}
+.bank-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #f5e5eb}
+.bank-label{font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#915c71}
+.bank-val{font:700 13px Arial,sans-serif;color:var(--ink);letter-spacing:.4px;margin-top:2px;word-break:break-all}
+
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e0c3ce;background:#fdf6f8;color:var(--deep);border-radius:9px;padding:8px 12px;font:700 12px Arial,sans-serif;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.copy-btn.copied{background:var(--deep);border-color:var(--deep);color:#fff}
+
+.confirm-banner{display:none;background:var(--deep);color:#fff;border-radius:16px;padding:16px;margin:0 0 20px}
+.confirm-banner.is-bottom{margin:14px 0 0}
+.confirm-banner.is-visible{display:block}
+
+.confirm-kicker{font:700 10px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#ffd8e6}
+.confirm-title{font:700 18px Georgia,'Times New Roman',serif;margin:6px 0 6px;color:#fff}
+.confirm-text{font:13px/1.55 Arial,sans-serif;color:#fceef3;margin:0 0 12px}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#f2c288;color:#3d0f23;text-decoration:none;border:0;border-radius:10px;padding:11px 15px;font:700 13px Arial,sans-serif;cursor:pointer}
+
+.disclaimer{margin-top:15px;padding:13px;border-radius:12px;background:#f9eef2;font:12px/1.55 Arial,sans-serif;color:#785564}
+
+.wall-section{margin-top:28px;padding-top:22px;border-top:1px solid #efd5df}
+.wall-sub{font:14px/1.55 Arial,sans-serif;color:#705561;margin:4px 0 14px}
+.wall-empty{border:1px dashed #e3c1ce;border-radius:16px;padding:24px 18px;text-align:center;background:#fdf7f9}
+.wall-toast-icon{font-size:24px;line-height:1;margin-bottom:8px}
+.wall-empty-title{font:700 15px Arial,sans-serif;color:var(--deep);margin:0 0 4px}
+.wall-empty-text{font:13px/1.5 Arial,sans-serif;color:#785564;margin:0}
+.wall-list{display:flex;flex-direction:column;gap:12px}
+.wish-card{border:1px solid #efd5df;border-radius:16px;padding:15px 16px;background:#fffafd;box-shadow:0 6px 18px rgba(74,21,43,.04)}
+.wish-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wish-author{font:700 14px Arial,sans-serif;color:var(--deep)}
+.wish-badge{font:700 11px Arial,sans-serif;color:var(--rose);background:#f9e6ed;padding:4px 9px;border-radius:999px}
+.wish-msg{margin:8px 0 0;font:14px/1.55 Georgia,'Times New Roman',serif;color:var(--ink);font-style:italic;word-break:break-word}
+.wish-date{margin-top:6px;font:11px Arial,sans-serif;color:#8a6575}
+
+.hero-photo-wrap{margin-top:16px;display:none}
+.hero-photo-wrap.has-photo{display:block}
+.hero-photo{max-width:220px;width:100%;height:auto;border-radius:16px;border:2px solid rgba(255,255,255,.45);box-shadow:0 10px 24px rgba(30,6,17,.35);display:block;object-fit:cover}
+
+.admin-trigger{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 8px;color:#8a6575;font:700 11px Arial,sans-serif;text-decoration:underline;cursor:pointer}
+.admin-trigger:hover{color:var(--deep)}
+
+.admin-backdrop{display:none;position:fixed;inset:0;background:rgba(36,9,21,.62);z-index:50;padding:16px;overflow-y:auto;align-items:flex-start;justify-content:center}
+.admin-backdrop.is-open{display:flex}
+.admin-modal{width:100%;max-width:600px;background:#fffdfd;border:1px solid #efd5df;border-radius:22px;padding:22px;margin:20px auto;box-shadow:0 24px 60px rgba(36,9,21,.35);position:relative}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #efd5df}
+.admin-title{margin:0;font-size:21px;font-weight:600;color:var(--deep)}
+.admin-close{border:1px solid #e6cbd5;background:#fdf6f8;color:var(--deep);border-radius:10px;padding:8px 12px;font:700 12px Arial,sans-serif;cursor:pointer}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.admin-tab{border:1px solid #e6cbd5;background:#fff;color:var(--ink);border-radius:10px;padding:9px 12px;font:700 12px Arial,sans-serif;cursor:pointer}
+.admin-tab.is-active{background:var(--deep);border-color:var(--deep);color:#fff}
+.admin-pane{display:none}
+.admin-pane.is-active{display:block}
+.admin-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.admin-grid-2{grid-template-columns:1fr}}
+.admin-btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:12px 15px;background:var(--deep);color:#fff;font:700 13px Arial,sans-serif;cursor:pointer;margin-top:12px}
+.admin-btn.secondary{background:#fdf6f8;color:var(--deep);border:1px solid #e0c3ce}
+.admin-btn.danger{background:#9b1c1c;color:#fff}
+.admin-row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.contrib-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.contrib-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #efd5df;border-radius:12px;background:#fcf6f8}
+.contrib-meta{font:13px/1.4 Arial,sans-serif;color:var(--ink)}
+.contrib-meta strong{color:var(--deep)}
+.contrib-del{border:1px solid #f0b4b4;background:#fff;color:#9b1c1c;border-radius:8px;padding:6px 10px;font:700 11px Arial,sans-serif;cursor:pointer}
+.admin-status{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f9eef2;color:var(--deep);font:700 12px Arial,sans-serif;display:none}
+.admin-status.is-visible{display:block}
+
+footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-serif}
+@media(max-width:420px){.panel{padding:20px}.choices{gap:7px}.choice-pill{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow" id="heroEyebrow">Uma campanha especial</div>
+  <h1 id="heroTitle">My Birthday Present <span aria-hidden="true">🎀</span></h1>
+  <p id="heroSubtitle">Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!</p>
+  <div class="hero-photo-wrap" id="heroPhotoWrap">
+   <img id="heroPhoto" class="hero-photo" src="" alt="Foto do objetivo de aniversário" onerror="this.parentElement.classList.remove('has-photo')">
+  </div>
+ </div>
+</header>
+<main>
+ <section class="panel">
+  <input type="radio" name="preset_amount" id="amt-50" value="50" class="state-input" onchange="syncPresetValue(50)">
+  <input type="radio" name="preset_amount" id="amt-100" value="100" class="state-input" onchange="syncPresetValue(100)">
+  <input type="radio" name="preset_amount" id="amt-200" value="200" class="state-input" onchange="syncPresetValue(200)">
+  <input type="radio" name="preset_amount" id="amt-500" value="500" class="state-input" onchange="syncPresetValue(500)">
+  <input type="radio" name="preset_amount" id="amt-1000" value="1000" class="state-input" onchange="syncPresetValue(1000)">
+  <input type="radio" name="preset_amount" id="amt-2000" value="2000" class="state-input" onchange="syncPresetValue(2000)">
+
+  <div class="kicker">A nossa meta</div>
+  <div class="amount" id="raisedAmount">0 MT</div>
+  <div class="goal" id="goalLabel">arrecadados de 50.000 MT</div>
+  <div class="track" id="progressTrack" role="progressbar" aria-label="Progresso da campanha" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
+  <div class="row"><span id="percentLabel">0% alcançado</span><strong id="confirmedCountLabel">0 contribuições confirmadas</strong></div>
+
+  <h2>Queres contribuir? ✨</h2>
+  <p class="note">Escolhe um valor abaixo ou escreve quanto desejas oferecer, deixa uma mensagem e escolhe o teu meio de pagamento.</p>
+
+  <div class="kicker">Valores sugeridos</div>
+  <div class="choices">
+   <label for="amt-50" class="choice-pill">50 MT</label>
+   <label for="amt-100" class="choice-pill">100 MT</label>
+   <label for="amt-200" class="choice-pill">200 MT</label>
+   <label for="amt-500" class="choice-pill">500 MT</label>
+   <label for="amt-1000" class="choice-pill">1.000 MT</label>
+   <label for="amt-2000" class="choice-pill">2.000 MT</label>
+  </div>
+
+  <label class="field-label" for="custom">Outro valor (MT)</label>
+  <input id="custom" type="number" min="1" step="1" placeholder="Ex.: 750" oninput="clearPresetRadios()">
+
+  <label class="field-label" for="sender">O teu nome (ou parentesco)</label>
+  <input id="sender" type="text" placeholder="Ex.: Tia Lizete, Primo Carlos...">
+
+  <label class="field-label" for="wish">Deixa uma mensagem de aniversário / ano novo (opcional)</label>
+  <textarea id="wish" placeholder="Feliz aniversário Mónica! Que 2027 seja um ano abençoado..."></textarea>
+
+  <label class="field-label" for="method">Meio de pagamento</label>
+  <select id="method" onchange="onMethodChange()">
+   <option value="">Seleccionar meio de pagamento</option>
+   <option value="M-Pesa">M-Pesa</option>
+   <option value="e-Mola">e-Mola</option>
+   <option value="Transferência bancária">Transferência bancária</option>
+  </select>
+
+  <button type="button" class="pay-btn" id="contributeBtn" onclick="onContributePress()">QUERO CONTRIBUIR</button>
+
+  <div class="inline-alert" id="inlineAlert">Por favor, escolhe ou escreve um valor válido em MT e selecciona o meio de pagamento.</div>
+
+  <div class="payment-reveal" id="paymentReveal">
+   
+
+   <h2 style="margin-top:0">Como podes contribuir</h2>
+   <p class="note">Escolhe um dos métodos abaixo e toca em <strong>Copiar</strong> para transferir sem erros.</p>
+
+   <div class="copy-notice" id="copyNotice" role="status" aria-live="polite">✓ Dados copiados para a área de transferência!</div>
+
+   <div class="privacy-banner">
+    🔒 <strong>Privacidade protegida:</strong> por questões de segurança, os números aparecem parcialmente ocultos aqui, mas são copiados completos para a tua área de transferência.
+   </div>
+
+   <div class="method-card" id="card-mpesa" data-method="M-Pesa" onclick="selectCardMethod('M-Pesa', event)">
+    <div class="method-top">
+     <div class="method-name"><span class="dot" aria-hidden="true"></span>M-Pesa</div>
+     <button type="button" class="copy-btn" data-copy="840135879" data-method-label="M-Pesa" data-toast-label="Número M-Pesa" onclick="copyText(this, event)">Copiar</button>
+    </div>
+    <div class="method-detail">84••••879</div>
+    <p class="method-sub">Titular: <strong>ARLETE FIRMINO MACUACUA CHIBALO</strong></p>
+   </div>
+
+   <div class="method-card" id="card-emola" data-method="e-Mola" onclick="selectCardMethod('e-Mola', event)">
+    <div class="method-top">
+     <div class="method-name"><span class="dot emola" aria-hidden="true"></span>e-Mola</div>
+     <button type="button" class="copy-btn" data-copy="871291930" data-method-label="e-Mola" data-toast-label="Número e-Mola" onclick="copyText(this, event)">Copiar</button>
+    </div>
+    <div class="method-detail">87••••930</div>
+    <p class="method-sub">Titular: <strong>MÓNICA ARLETE PEREIRA VAZ</strong></p>
+   </div>
+
+   <div class="method-card" id="card-bank" data-method="Transferência bancária" onclick="selectCardMethod('Transferência bancária', event)">
+    <div class="method-top">
+     <div class="method-name"><span class="dot bank" aria-hidden="true"></span>Millennium bim</div>
+    </div>
+    <p class="method-sub">Titular: <strong>MÓNICA ARLETE PEREIRA VAZ</strong></p>
+
+    <div class="bank-row">
+     <div>
+      <div class="bank-label">Número de conta</div>
+      <div class="bank-val">••••••3646</div>
+     </div>
+     <button type="button" class="copy-btn" data-copy="1235613646" data-method-label="Transferência bancária" data-toast-label="Número de conta" onclick="copyText(this, event)">Copiar</button>
+    </div>
+
+    <div class="bank-row">
+     <div>
+      <div class="bank-label">NIB</div>
+      <div class="bank-val">0001•••••••••••••4657</div>
+     </div>
+     <button type="button" class="copy-btn" data-copy="000100000123561364657" data-method-label="Transferência bancária" data-toast-label="NIB" onclick="copyText(this, event)">Copiar</button>
+    </div>
+
+    <div class="bank-row">
+     <div>
+      <div class="bank-label">NUIB</div>
+      <div class="bank-val">2025•••••••4652</div>
+     </div>
+     <button type="button" class="copy-btn" data-copy="202510000984652" data-method-label="Transferência bancária" data-toast-label="NUIB" onclick="copyText(this, event)">Copiar</button>
+    </div>
+
+    <div class="bank-row">
+     <div>
+      <div class="bank-label">IBAN</div>
+      <div class="bank-val">MZ59•••••••••••••••••4657</div>
+     </div>
+     <button type="button" class="copy-btn" data-copy="MZ59000100000123561364657" data-method-label="Transferência bancária" data-toast-label="IBAN" onclick="copyText(this, event)">Copiar</button>
+    </div>
+   </div>
+
+   <div class="confirm-banner" id="confirmBanner">
+    <div class="confirm-kicker">Dados copiados • Falta só enviar o comprovativo</div>
+    <div class="confirm-title" id="confirmTitle">Dados prontos para transferires</div>
+    <p class="confirm-text" id="confirmText">Nota: Depois de transferir, podes enviar o comprovativo pelo WhatsApp para confirmação rápida. O progresso na barra sobe automaticamente assim que cada contribuição for confirmada.</p>
+    <a class="wa-btn" id="waLink" href="https://wa.me/258840135879?text=Ol%C3%A1!%20Acabei%20de%20copiar%20os%20dados%20no%20My%20Birthday%20Present.%20Segue%20o%20comprovativo!" target="_blank" rel="noopener">Enviar comprovativo no WhatsApp 📲</a>
+   </div>
+  </div>
+
+  <div class="disclaimer" id="message">Este site ainda não processa pagamentos nem confirma transferências automaticamente.</div>
+
+  <div class="wall-section" id="wallSection">
+   <h2 style="margin-top:0">Mural de Carinho 💌</h2>
+   <p class="wall-sub">Mensagens de aniversário e ano novo da família e amigos</p>
+   <div id="wallContainer">
+    <div class="wall-empty" id="wallEmpty">
+     <div class="wall-toast-icon" aria-hidden="true">🥂</div>
+     <p class="wall-empty-title">Ainda não há mensagens publicadas</p>
+     <p class="wall-empty-text">Sê o primeiro a contribuir e a deixar os teus parabéns!</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div>My Birthday Present • Feito com carinho 🎀</div>
+ <button type="button" class="admin-trigger" onclick="openAdminModal()">Gerir / Admin</button>
+</footer>
+
+<div class="admin-backdrop" id="adminBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+ <div class="admin-modal">
+  <div class="admin-head">
+   <h2 class="admin-title" id="adminModalTitle">Painel de Controlo • Admin</h2>
+   <button type="button" class="admin-close" onclick="closeAdminModal()">Fechar ✕</button>
+  </div>
+
+  <div id="adminLockBox">
+   <p class="note" style="margin-top:14px">Introduz a senha de administradora para gerir contribuições confirmadas, mensagens, meta e dados da página (senha padrão: <strong>2026</strong>).</p>
+   <label class="field-label" for="adminPassInput">Senha de acesso</label>
+   <input id="adminPassInput" type="password" placeholder="Ex.: 2026" onkeydown="if(event.key==='Enter') unlockAdmin()">
+   <div class="admin-row-actions">
+    <button type="button" class="admin-btn" onclick="unlockAdmin()">Entrar no painel</button>
+   </div>
+   <div class="admin-status" id="adminLockError">Senha incorreta. Tenta novamente.</div>
+  </div>
+
+  <div id="adminDashboard" style="display:none">
+   <div class="admin-tabs">
+    <button type="button" class="admin-tab is-active" data-tab="tab-contrib" onclick="switchAdminTab('tab-contrib')">Contribuições</button>
+    <button type="button" class="admin-tab" data-tab="tab-campaign" onclick="switchAdminTab('tab-campaign')">Meta & Textos</button>
+    <button type="button" class="admin-tab" data-tab="tab-backup" onclick="switchAdminTab('tab-backup')">Backup / JSON</button>
+   </div>
+
+   <div class="admin-pane is-active" id="tab-contrib">
+    <p class="note">Adiciona aqui cada transferência já confirmada. A barra, o total, o contador e o Mural de Carinho atualizam na hora.</p>
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admAmount">Valor confirmado (MT)</label>
+      <input id="admAmount" type="number" min="1" step="1" placeholder="Ex.: 1000">
+     </div>
+     <div>
+      <label class="field-label" for="admSender">Nome / parentesco</label>
+      <input id="admSender" type="text" placeholder="Ex.: Tia Lizete">
+     </div>
+    </div>
+    <label class="field-label" for="admWish">Mensagem para o Mural de Carinho (opcional)</label>
+    <textarea id="admWish" placeholder="Parabéns pelo teu dia! Muita luz e bênçãos..."></textarea>
+    <button type="button" class="admin-btn" onclick="addConfirmedContribution()">+ Confirmar contribuição</button>
+    <div class="admin-status" id="adminContribStatus"></div>
+
+    <div class="kicker" style="margin-top:20px">Contribuições registadas</div>
+    <div class="contrib-list" id="adminContribList"></div>
+   </div>
+
+   <div class="admin-pane" id="tab-campaign">
+    <label class="field-label" for="admGoal">Meta da campanha (MT)</label>
+    <input id="admGoal" type="number" min="1" step="1" placeholder="50000">
+
+    <label class="field-label" for="admEyebrow">Texto superior (eyebrow)</label>
+    <input id="admEyebrow" type="text" placeholder="Uma campanha especial">
+
+    <label class="field-label" for="admTitle">Título principal</label>
+    <input id="admTitle" type="text" placeholder="My Birthday Present 🎀">
+
+    <label class="field-label" for="admSubtitle">Descrição do topo</label>
+    <textarea id="admSubtitle" placeholder="Uma ajudinha para tornar o meu dia ainda mais especial..."></textarea>
+
+    <label class="field-label" for="admPhotoUrl">Link de foto do objetivo (opcional — deixa vazio para não mostrar)</label>
+    <input id="admPhotoUrl" type="text" placeholder="https://...">
+
+    <div class="admin-row-actions">
+     <button type="button" class="admin-btn" onclick="saveCampaignSettings()">Guardar alterações</button>
+    </div>
+    <div class="admin-status" id="adminCampaignStatus"></div>
+   </div>
+
+   <div class="admin-pane" id="tab-backup">
+    <p class="note">Como este site funciona no navegador usando <strong>localStorage</strong>, podes exportar um backup JSON para guardar ou colar num novo dispositivo/versão do arquivo.</p>
+    <div class="admin-row-actions">
+     <button type="button" class="admin-btn secondary" onclick="exportCampaignJson()">Exportar JSON</button>
+     <button type="button" class="admin-btn secondary" onclick="importCampaignJson()">Importar JSON</button>
+     <button type="button" class="admin-btn danger" onclick="resetCampaignData()">Repor do zero (0 MT)</button>
+    </div>
+    <label class="field-label" for="admJsonBox">Dados JSON (backup / restauro)</label>
+    <textarea id="admJsonBox" style="min-height:130px;font-family:monospace;font-size:12px" placeholder='{"goal":50000,"contributions":[]}'></textarea>
+    <div class="admin-status" id="adminBackupStatus"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+// Senha padrao do painel de administracao (podes alterar aqui se quiseres)
+var ADMIN_PASSCODE='2026';
+var STORAGE_KEY='my_birthday_present_state_v1';
+var adminUnlocked=false;
+
+var defaultState={
+ goal:50000,
+ eyebrow:'Uma campanha especial',
+ title:'My Birthday Present 🎀',
+ subtitle:'Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!',
+ photoUrl:'',
+ contributions:[]
+};
+
+var campaignState=loadCampaignState();
+
+function loadCampaignState(){
+ try{
+  var raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw) return JSON.parse(JSON.stringify(defaultState));
+  var parsed=JSON.parse(raw);
+  return {
+   goal:Number(parsed.goal)>0 ? Number(parsed.goal) : defaultState.goal,
+   eyebrow:typeof parsed.eyebrow==='string' ? parsed.eyebrow : defaultState.eyebrow,
+   title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
+   subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
+   photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
+   contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
+  };
+ }catch(e){
+  return JSON.parse(JSON.stringify(defaultState));
+ }
+}
+
+function saveCampaignState(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(campaignState));
+ }catch(e){}
+}
+
+function escapeHtml(str){
+ return String(str||'')
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;')
+  .replace(/'/g,'&#39;');
+}
+
+function renderCampaignUI(){
+ var total=0;
+ for(var i=0;i<campaignState.contributions.length;i++){
+  total+=Number(campaignState.contributions[i].amount)||0;
+ }
+ var goal=Number(campaignState.goal)>0 ? Number(campaignState.goal) : 50000;
+ var pct=Math.min(100,Math.round((total/goal)*100));
+ var count=campaignState.contributions.length;
+
+ var raisedEl=document.getElementById('raisedAmount');
+ var goalEl=document.getElementById('goalLabel');
+ var trackEl=document.getElementById('progressTrack');
+ var fillEl=document.getElementById('progressFill');
+ var pctEl=document.getElementById('percentLabel');
+ var countEl=document.getElementById('confirmedCountLabel');
+
+ if(raisedEl) raisedEl.textContent=total.toLocaleString('pt-PT')+' MT';
+ if(goalEl) goalEl.textContent='arrecadados de '+goal.toLocaleString('pt-PT')+' MT';
+ if(trackEl){
+  trackEl.setAttribute('aria-valuemax',String(goal));
+  trackEl.setAttribute('aria-valuenow',String(total));
+ }
+ if(fillEl) fillEl.style.width=pct+'%';
+ if(pctEl) pctEl.textContent=pct+'% alcançado';
+ if(countEl) countEl.textContent=count+(count===1?' contribuição confirmada':' contribuições confirmadas');
+
+ var eyebrowEl=document.getElementById('heroEyebrow');
+ var titleEl=document.getElementById('heroTitle');
+ var subtitleEl=document.getElementById('heroSubtitle');
+ var photoWrap=document.getElementById('heroPhotoWrap');
+ var photoImg=document.getElementById('heroPhoto');
+
+ if(eyebrowEl) eyebrowEl.textContent=campaignState.eyebrow;
+ if(titleEl) titleEl.textContent=campaignState.title;
+ if(subtitleEl) subtitleEl.textContent=campaignState.subtitle;
+
+ if(photoWrap && photoImg){
+  var url=(campaignState.photoUrl||'').trim();
+  if(url && /^https?:\/\//i.test(url)){
+   photoImg.src=url;
+   photoWrap.classList.add('has-photo');
+  }else{
+   photoImg.src='';
+   photoWrap.classList.remove('has-photo');
+  }
+ }
+
+ renderWallAndAdminList();
+}
+
+function renderWallAndAdminList(){
+ var wallContainer=document.getElementById('wallContainer');
+ var listEl=document.getElementById('adminContribList');
+ var wishes=[];
+
+ for(var i=0;i<campaignState.contributions.length;i++){
+  var c=campaignState.contributions[i];
+  if(c.wish && String(c.wish).trim()!==''){
+   wishes.push(c);
+  }
+ }
+
+ if(wallContainer){
+  if(wishes.length===0){
+   wallContainer.innerHTML=
+    '<div class="wall-empty" id="wallEmpty">'+
+     '<div class="wall-toast-icon" aria-hidden="true">🥂</div>'+
+     '<p class="wall-empty-title">Ainda não há mensagens publicadas</p>'+
+     '<p class="wall-empty-text">Sê o primeiro a contribuir e a deixar os teus parabéns!</p>'+
+    '</div>';
+  }else{
+   var cardsHtml='<div class="wall-list">';
+   for(var w=wishes.length-1;w>=0;w--){
+    var item=wishes[w];
+    var authorName=item.sender && String(item.sender).trim()!=='' ? item.sender.trim() : 'Amigo(a) especial';
+    cardsHtml+=
+     '<article class="wish-card">'+
+      '<div class="wish-top">'+
+       '<span class="wish-author">'+escapeHtml(authorName)+'</span>'+
+       '<span class="wish-badge">Confirmada</span>'+
+      '</div>'+
+      '<p class="wish-msg">“'+escapeHtml(item.wish.trim())+'”</p>'+
+      (item.dateLabel ? '<div class="wish-date">'+escapeHtml(item.dateLabel)+'</div>' : '')+
+     '</article>';
+   }
+   cardsHtml+='</div>';
+   wallContainer.innerHTML=cardsHtml;
+  }
+ }
+
+ if(listEl){
+  if(campaignState.contributions.length===0){
+   listEl.innerHTML='<p class="note" style="margin:6px 0 0">Nenhuma contribuição confirmada ainda.</p>';
+  }else{
+   var html='';
+   for(var idx=campaignState.contributions.length-1;idx>=0;idx--){
+    var entry=campaignState.contributions[idx];
+    var who=entry.sender && String(entry.sender).trim()!=='' ? entry.sender.trim() : 'Sem nome';
+    html+=
+     '<div class="contrib-item">'+
+      '<div class="contrib-meta">'+
+       '<strong>'+Number(entry.amount||0).toLocaleString('pt-PT')+' MT</strong> • '+escapeHtml(who)+
+       (entry.wish ? '<div style="color:#705561;margin-top:3px">“'+escapeHtml(entry.wish)+'”</div>' : '')+
+      '</div>'+
+      '<button type="button" class="contrib-del" onclick="removeContribution(\''+escapeHtml(entry.id)+'\')">Remover</button>'+
+     '</div>';
+   }
+   listEl.innerHTML=html;
+  }
+ }
+}
+
+function showAdminMessage(boxId,text){
+ var box=document.getElementById(boxId);
+ if(!box) return;
+ box.textContent=text;
+ box.classList.add('is-visible');
+}
+
+function openAdminModal(){
+ var backdrop=document.getElementById('adminBackdrop');
+ if(!backdrop) return;
+ backdrop.classList.add('is-open');
+ document.body.style.overflow='hidden';
+
+ var lockBox=document.getElementById('adminLockBox');
+ var dash=document.getElementById('adminDashboard');
+ var err=document.getElementById('adminLockError');
+ if(err) err.classList.remove('is-visible');
+
+ if(adminUnlocked){
+  if(lockBox) lockBox.style.display='none';
+  if(dash) dash.style.display='block';
+  populateCampaignForm();
+  renderWallAndAdminList();
+ }else{
+  if(lockBox) lockBox.style.display='block';
+  if(dash) dash.style.display='none';
+  var passInput=document.getElementById('adminPassInput');
+  if(passInput){
+   passInput.value='';
+   setTimeout(function(){passInput.focus();},50);
+  }
+ }
+}
+
+function closeAdminModal(){
+ var backdrop=document.getElementById('adminBackdrop');
+ if(backdrop) backdrop.classList.remove('is-open');
+ document.body.style.overflow='';
+}
+
+function unlockAdmin(){
+ var passInput=document.getElementById('adminPassInput');
+ var typed=passInput ? passInput.value.trim() : '';
+ if(typed===ADMIN_PASSCODE){
+  adminUnlocked=true;
+  document.getElementById('adminLockBox').style.display='none';
+  document.getElementById('adminDashboard').style.display='block';
+  populateCampaignForm();
+  renderWallAndAdminList();
+ }else{
+  showAdminMessage('adminLockError','Senha incorreta. A senha padrão é 2026.');
+ }
+}
+
+function switchAdminTab(tabId){
+ var tabs=document.querySelectorAll('.admin-tab');
+ var panes=document.querySelectorAll('.admin-pane');
+ for(var i=0;i<tabs.length;i++){
+  tabs[i].classList.toggle('is-active',tabs[i].getAttribute('data-tab')===tabId);
+ }
+ for(var j=0;j<panes.length;j++){
+  panes[j].classList.toggle('is-active',panes[j].id===tabId);
+ }
+}
+
+function populateCampaignForm(){
+ var g=document.getElementById('admGoal');
+ var e=document.getElementById('admEyebrow');
+ var t=document.getElementById('admTitle');
+ var s=document.getElementById('admSubtitle');
+ var p=document.getElementById('admPhotoUrl');
+ if(g) g.value=campaignState.goal;
+ if(e) e.value=campaignState.eyebrow;
+ if(t) t.value=campaignState.title;
+ if(s) s.value=campaignState.subtitle;
+ if(p) p.value=campaignState.photoUrl || '';
+}
+
+function addConfirmedContribution(){
+ var amtInput=document.getElementById('admAmount');
+ var senderInput=document.getElementById('admSender');
+ var wishInput=document.getElementById('admWish');
+
+ var amount=amtInput ? Number(amtInput.value) : 0;
+ var sender=senderInput ? senderInput.value.trim() : '';
+ var wish=wishInput ? wishInput.value.trim() : '';
+
+ if(!amount || amount<=0){
+  showAdminMessage('adminContribStatus','Escreve um valor válido maior que 0 MT.');
+  return;
+ }
+
+ var now=new Date();
+ var dateLabel=now.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'});
+
+ campaignState.contributions.push({
+  id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+  amount:amount,
+  sender:sender,
+  wish:wish,
+  dateLabel:dateLabel
+ });
+
+ saveCampaignState();
+ renderCampaignUI();
+
+ if(amtInput) amtInput.value='';
+ if(senderInput) senderInput.value='';
+ if(wishInput) wishInput.value='';
+ showAdminMessage('adminContribStatus','✓ Contribuição de '+amount.toLocaleString('pt-PT')+' MT confirmada e adicionada!');
+}
+
+function removeContribution(id){
+ var next=[];
+ for(var i=0;i<campaignState.contributions.length;i++){
+  if(campaignState.contributions[i].id!==id){
+   next.push(campaignState.contributions[i]);
+  }
+ }
+ campaignState.contributions=next;
+ saveCampaignState();
+ renderCampaignUI();
+ showAdminMessage('adminContribStatus','Contribuição removida e totais atualizados.');
+}
+
+function saveCampaignSettings(){
+ var g=document.getElementById('admGoal');
+ var e=document.getElementById('admEyebrow');
+ var t=document.getElementById('admTitle');
+ var s=document.getElementById('admSubtitle');
+ var p=document.getElementById('admPhotoUrl');
+
+ var newGoal=g ? Number(g.value) : 50000;
+ if(!newGoal || newGoal<=0){
+  showAdminMessage('adminCampaignStatus','A meta precisa ser maior que 0 MT.');
+  return;
+ }
+
+ campaignState.goal=newGoal;
+ campaignState.eyebrow=(e && e.value.trim()!=='') ? e.value.trim() : defaultState.eyebrow;
+ campaignState.title=(t && t.value.trim()!=='') ? t.value.trim() : defaultState.title;
+ campaignState.subtitle=(s && s.value.trim()!=='') ? s.value.trim() : defaultState.subtitle;
+ campaignState.photoUrl=p ? p.value.trim() : '';
+
+ saveCampaignState();
+ renderCampaignUI();
+ showAdminMessage('adminCampaignStatus','✓ Configurações da campanha guardadas!');
+}
+
+function exportCampaignJson(){
+ var box=document.getElementById('admJsonBox');
+ if(!box) return;
+ box.value=JSON.stringify(campaignState,null,2);
+ showAdminMessage('adminBackupStatus','Backup JSON gerado na caixa abaixo.');
+}
+
+function importCampaignJson(){
+ var box=document.getElementById('admJsonBox');
+ if(!box || !box.value.trim()){
+  showAdminMessage('adminBackupStatus','Cola um JSON válido antes de importar.');
+  return;
+ }
+ try{
+  var parsed=JSON.parse(box.value);
+  if(typeof parsed!=='object' || parsed===null) throw new Error('Formato inválido');
+  campaignState={
+   goal:Number(parsed.goal)>0 ? Number(parsed.goal) : defaultState.goal,
+   eyebrow:typeof parsed.eyebrow==='string' ? parsed.eyebrow : defaultState.eyebrow,
+   title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
+   subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
+   photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
+   contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
+  };
+  saveCampaignState();
+  populateCampaignForm();
+  renderCampaignUI();
+  showAdminMessage('adminBackupStatus','✓ Dados importados com sucesso!');
+ }catch(err){
+  showAdminMessage('adminBackupStatus','Erro ao ler o JSON. Verifica se o formato está correto.');
+ }
+}
+
+function resetCampaignData(){
+ campaignState=JSON.parse(JSON.stringify(defaultState));
+ saveCampaignState();
+ populateCampaignForm();
+ renderCampaignUI();
+ var box=document.getElementById('admJsonBox');
+ if(box) box.value='';
+ showAdminMessage('adminBackupStatus','Dados repostos para 0 MT e meta de 50.000 MT.');
+}
+
+function getChosenAmount(){
+ var custom=document.getElementById('custom');
+ if(custom && Number(custom.value)>0) return Number(custom.value);
+ var checked=document.querySelector('input[name="preset_amount"]:checked');
+ return checked ? Number(checked.value) : 0;
+}
+
+function getChosenMethod(){
+ var methodEl=document.getElementById('method');
+ return methodEl ? methodEl.value.trim() : '';
+}
+
+function hideAlert(){
+ var alertBox=document.getElementById('inlineAlert');
+ if(alertBox) alertBox.classList.remove('is-visible');
+}
+
+function showAlert(msg){
+ var alertBox=document.getElementById('inlineAlert');
+ if(alertBox){
+  alertBox.textContent=msg;
+  alertBox.classList.add('is-visible');
+ }
+}
+
+function syncPresetValue(val){
+ var custom=document.getElementById('custom');
+ if(custom) custom.value=val;
+ hideAlert();
+ updateRevealDetails();
+}
+
+function clearPresetRadios(){
+ var radios=document.querySelectorAll('input[name="preset_amount"]');
+ for(var i=0;i<radios.length;i++){
+  radios[i].checked=false;
+ }
+ if(getChosenAmount()<=0){
+  var reveal=document.getElementById('paymentReveal');
+  if(reveal) reveal.classList.remove('is-open');
+ }else{
+  hideAlert();
+ }
+ updateRevealDetails();
+}
+
+function onMethodChange(){
+ if(!getChosenMethod()){
+  var reveal=document.getElementById('paymentReveal');
+  if(reveal) reveal.classList.remove('is-open');
+ }else{
+  hideAlert();
+ }
+ updateRevealDetails();
+}
+
+function highlightMethod(method){
+ var ids=['card-mpesa','card-emola','card-bank'];
+ for(var i=0;i<ids.length;i++){
+  var el=document.getElementById(ids[i]);
+  if(el) el.classList.remove('is-selected');
+ }
+ if(method==='M-Pesa') document.getElementById('card-mpesa').classList.add('is-selected');
+ if(method==='e-Mola') document.getElementById('card-emola').classList.add('is-selected');
+ if(method==='Transferência bancária') document.getElementById('card-bank').classList.add('is-selected');
+}
+
+function updateRevealDetails(){
+ var amount=getChosenAmount();
+ var method=getChosenMethod();
+ var title=document.getElementById('confirmTitle');
+ var waLink=document.getElementById('waLink');
+
+ highlightMethod(method);
+
+ if(title){
+  if(amount>0 && method){
+   title.textContent='Transferir '+amount.toLocaleString('pt-PT')+' MT via '+method;
+  }else if(amount>0){
+   title.textContent='Transferir '+amount.toLocaleString('pt-PT')+' MT';
+  }else if(method){
+   title.textContent='Transferir via '+method;
+  }else{
+   title.textContent='Dados prontos para transferires';
+  }
+ }
+
+ if(waLink){
+  var msgText='Olá! Acabei de fazer uma contribuição';
+  if(amount>0) msgText+=' de '+amount.toLocaleString('pt-PT')+' MT';
+  if(method) msgText+=' via '+method;
+  msgText+=' no My Birthday Present. Segue o comprovativo!';
+  waLink.href='https://wa.me/258840135879?text='+encodeURIComponent(msgText);
+ }
+}
+
+function selectCardMethod(method, event){
+ if(event && event.target && event.target.closest('.copy-btn')) return;
+ var methodEl=document.getElementById('method');
+ if(methodEl) methodEl.value=method;
+ hideAlert();
+ updateRevealDetails();
+}
+
+function onContributePress(){
+ var amount=getChosenAmount();
+ var method=getChosenMethod();
+ var reveal=document.getElementById('paymentReveal');
+
+ if(amount<=0 && !method){
+  if(reveal) reveal.classList.remove('is-open');
+  showAlert('Por favor, escolhe ou escreve um valor válido em MT e selecciona o meio de pagamento.');
+  return false;
+ }
+
+ if(amount<=0){
+  if(reveal) reveal.classList.remove('is-open');
+  showAlert('Por favor, escolhe ou escreve um valor válido em MT.');
+  return false;
+ }
+
+ if(!method){
+  if(reveal) reveal.classList.remove('is-open');
+  showAlert('Por favor, selecciona o meio de pagamento antes de continuar.');
+  return false;
+ }
+
+ hideAlert();
+ if(reveal) reveal.classList.add('is-open');
+ updateRevealDetails();
+ return true;
+}
+
+function performRealCopy(text, onDone){
+ function fallbackExecCommand(){
+  var ok=false;
+  try{
+   var ta=document.createElement('textarea');
+   ta.value=text;
+   ta.setAttribute('readonly','');
+   ta.style.position='fixed';
+   ta.style.top='0';
+   ta.style.left='0';
+   ta.style.opacity='0.01';
+   document.body.appendChild(ta);
+   ta.focus();
+   ta.select();
+   ta.setSelectionRange(0,text.length);
+   ok=document.execCommand('copy');
+   document.body.removeChild(ta);
+  }catch(e){
+   ok=false;
+  }
+  return ok;
+ }
+
+ if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
+  navigator.clipboard.writeText(text).then(function(){
+   onDone(true);
+  }).catch(function(){
+   onDone(fallbackExecCommand());
+  });
+ }else{
+  onDone(fallbackExecCommand());
+ }
+}
+
+function copyText(btn, event){
+ if(event) event.stopPropagation();
+ var text=btn.getAttribute('data-copy')||'';
+ var methodLabel=btn.getAttribute('data-method-label')||'';
+ var toastLabel=btn.getAttribute('data-toast-label')||'Dados';
+ var orig=btn.textContent;
+
+ if(methodLabel){
+  var methodEl=document.getElementById('method');
+  if(methodEl) methodEl.value=methodLabel;
+ }
+
+ var notice=document.getElementById('copyNotice');
+ var banner=document.getElementById('confirmBanner');
+ var reveal=document.getElementById('paymentReveal');
+
+ if(banner){
+  banner.classList.add('is-visible');
+ }
+ updateRevealDetails();
+
+ performRealCopy(text, function(){
+  if(notice){
+   notice.textContent='✓ '+toastLabel+' copiado para a área de transferência! Cola na tua app de pagamento para veres e transferires.';
+   notice.classList.add('is-visible');
+  }
+
+  btn.textContent='Copiado! ✓';
+  btn.classList.add('copied');
+  setTimeout(function(){
+   btn.textContent=orig;
+   btn.classList.remove('copied');
+  },1800);
+ });
+}
+
+// Inicializa totais, barra e mural ao carregar
+renderCampaignUI();
+</script>
+</body>
+</html>
