@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fcf3f6;-webkit-tap-highlight-color:transparent}
-.hero{min-height:340px;display:flex;align-items:end;padding:28px 20px;color:white;background:linear-gradient(180deg,rgba(46,11,26,.14),rgba(46,11,26,.82)),radial-gradient(ellipse at 75% 22%,#f6c2d6 0 5%,transparent 22%),linear-gradient(155deg,#9e2a55 0%,#d87a9e 43%,#ecc6a8 44%,#6d1d3e 72%,#360c1e 100%);position:relative;overflow:hidden}
+.hero{min-height:340px;display:flex;align-items:end;padding:28px 20px;color:white;background-color:#4a152b;background-image:linear-gradient(180deg,rgba(46,11,26,.14),rgba(46,11,26,.82)),radial-gradient(ellipse at 75% 22%,#f6c2d6 0 5%,transparent 22%),linear-gradient(155deg,#9e2a55 0%,#d87a9e 43%,#ecc6a8 44%,#6d1d3e 72%,#360c1e 100%);background-size:cover;background-position:center;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:auto -10% -65px;height:180px;background:#f2ccd8;border-radius:50% 50% 0 0;opacity:.75;transform:rotate(-5deg);pointer-events:none}
 .hero-inner{position:relative;max-width:760px;margin:auto;width:100%}
 .eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffe0ec}
@@ -133,6 +133,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);bo
 .contrib-del{border:1px solid #f0b4b4;background:#fff;color:#9b1c1c;border-radius:8px;padding:6px 10px;font:700 11px Arial,sans-serif;cursor:pointer}
 .admin-status{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f9eef2;color:var(--deep);font:700 12px Arial,sans-serif;display:none}
 .admin-status.is-visible{display:block}
+.admin-checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.admin-check{display:inline-flex;align-items:center;gap:7px;font:700 12px Arial,sans-serif;color:var(--deep);cursor:pointer;user-select:none}
+.admin-check input{width:auto;margin:0;accent-color:var(--deep)}
+.wish-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font:11px Arial,sans-serif;color:#8a6575}
+.wish-tag{background:#f9eef2;color:var(--deep);padding:3px 8px;border-radius:999px;font-weight:700}
 
 footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-serif}
 @media(max-width:420px){.panel{padding:20px}.choices{gap:7px}.choice-pill{font-size:13px}}
@@ -301,9 +306,9 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
   </div>
 
   <div id="adminLockBox">
-   <p class="note" style="margin-top:14px">Introduz a senha de administradora para gerir contribuições confirmadas, mensagens, meta e dados da página (senha padrão: <strong>2026</strong>).</p>
+   <p class="note" style="margin-top:14px">Introduz a senha de administradora para gerir contribuições confirmadas, mensagens, meta e dados da página.</p>
    <label class="field-label" for="adminPassInput">Senha de acesso</label>
-   <input id="adminPassInput" type="password" placeholder="Ex.: 2026" onkeydown="if(event.key==='Enter') unlockAdmin()">
+   <input id="adminPassInput" type="password" placeholder="Insere a senha" onkeydown="if(event.key==='Enter') unlockAdmin()">
    <div class="admin-row-actions">
     <button type="button" class="admin-btn" onclick="unlockAdmin()">Entrar no painel</button>
    </div>
@@ -331,6 +336,10 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
     </div>
     <label class="field-label" for="admWish">Mensagem para o Mural de Carinho (opcional)</label>
     <textarea id="admWish" placeholder="Parabéns pelo teu dia! Muita luz e bênçãos..."></textarea>
+    <div class="admin-checks">
+     <label class="admin-check"><input type="checkbox" id="admShowDate" checked> Mostrar data no mural</label>
+     <label class="admin-check"><input type="checkbox" id="admShowAmount"> Mostrar valor no mural</label>
+    </div>
     <button type="button" class="admin-btn" onclick="addConfirmedContribution()">+ Confirmar contribuição</button>
     <div class="admin-status" id="adminContribStatus"></div>
 
@@ -350,6 +359,14 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
 
     <label class="field-label" for="admSubtitle">Descrição do topo</label>
     <textarea id="admSubtitle" placeholder="Uma ajudinha para tornar o meu dia ainda mais especial..."></textarea>
+
+    <label class="field-label" for="admCoverUrl">Imagem de capa do topo (opcional — link https:// ou escolhe da galeria abaixo)</label>
+    <input id="admCoverUrl" type="text" placeholder="https://...">
+    <label class="field-label" for="admCoverFile">Ou carregar capa do telemóvel / PC</label>
+    <input id="admCoverFile" type="file" accept="image/*" style="font:13px Arial,sans-serif;color:var(--ink)" onchange="handleCoverFileUpload(this)">
+    <div class="admin-row-actions">
+     <button type="button" class="admin-btn secondary" style="margin-top:6px" onclick="clearCoverImage()">Remover capa (voltar ao degradê)</button>
+    </div>
 
     <label class="field-label" for="admPhotoUrl">Link de foto do objetivo (opcional — deixa vazio para não mostrar)</label>
     <input id="admPhotoUrl" type="text" placeholder="https://...">
@@ -377,8 +394,8 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
 
 <script>
 // Senha padrao do painel de administracao (podes alterar aqui se quiseres)
-var ADMIN_PASSCODE='2026';
-var STORAGE_KEY='my_birthday_present_state_v5';
+var ADMIN_PASSCODE='181803';
+var STORAGE_KEY='my_birthday_present_state_v8';
 var adminUnlocked=false;
 
 var defaultState={
@@ -386,12 +403,13 @@ var defaultState={
  eyebrow:'Uma campanha especial',
  title:'My Birthday Present 🎀',
  subtitle:'Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!',
+ coverUrl:'',
  photoUrl:'',
  contributions:[
-  { id:'c_1', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
-  { id:'c_2', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
-  { id:'c_3', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
-  { id:'c_4', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' }
+  { id:'c_1', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026', showDate:false, showAmount:false },
+  { id:'c_2', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026', showDate:false, showAmount:false },
+  { id:'c_3', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026', showDate:false, showAmount:false },
+  { id:'c_4', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026', showDate:false, showAmount:false }
  ]
 };
 
@@ -407,6 +425,7 @@ function loadCampaignState(){
    eyebrow:typeof parsed.eyebrow==='string' ? parsed.eyebrow : defaultState.eyebrow,
    title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
    subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
+   coverUrl:typeof parsed.coverUrl==='string' ? parsed.coverUrl : '',
    photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
    contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
   };
@@ -466,6 +485,18 @@ function renderCampaignUI(){
  if(titleEl) titleEl.textContent=campaignState.title;
  if(subtitleEl) subtitleEl.textContent=campaignState.subtitle;
 
+ var heroEl=document.querySelector('.hero');
+ if(heroEl){
+  var cUrl=(campaignState.coverUrl||'').trim();
+  if(cUrl && (/^https?:\/\//i.test(cUrl) || /^data:image\//i.test(cUrl))){
+   heroEl.style.backgroundImage="linear-gradient(180deg,rgba(46,11,26,.22),rgba(46,11,26,.82)), url('"+cUrl.replace(/'/g,"%27")+"')";
+   heroEl.style.backgroundSize='cover';
+   heroEl.style.backgroundPosition='center';
+  }else{
+   heroEl.style.backgroundImage='';
+  }
+ }
+
  if(photoWrap && photoImg){
   var url=(campaignState.photoUrl||'').trim();
   if(url && /^https?:\/\//i.test(url)){
@@ -505,14 +536,23 @@ function renderWallAndAdminList(){
    for(var w=wishes.length-1;w>=0;w--){
     var item=wishes[w];
     var authorName=item.sender && String(item.sender).trim()!=='' ? item.sender.trim() : 'Amigo(a) especial';
-    cardsHtml+=
+    var showDate = item.showDate !== false;
+     var showAmount = item.showAmount === true;
+     var metaParts = [];
+     if(showAmount && Number(item.amount)>0){
+      metaParts.push('<span class="wish-tag">'+Number(item.amount).toLocaleString('pt-PT')+' MT</span>');
+     }
+     if(showDate && item.dateLabel){
+      metaParts.push('<span>'+escapeHtml(item.dateLabel)+'</span>');
+     }
+     cardsHtml+=
      '<article class="wish-card">'+
       '<div class="wish-top">'+
        '<span class="wish-author">'+escapeHtml(authorName)+'</span>'+
        '<span class="wish-badge">Confirmada</span>'+
       '</div>'+
       '<p class="wish-msg">“'+escapeHtml(item.wish.trim())+'”</p>'+
-      (item.dateLabel ? '<div class="wish-date">'+escapeHtml(item.dateLabel)+'</div>' : '')+
+      (metaParts.length ? '<div class="wish-meta-row">'+metaParts.join('')+'</div>' : '')+
      '</article>';
    }
    cardsHtml+='</div>';
@@ -528,11 +568,17 @@ function renderWallAndAdminList(){
    for(var idx=campaignState.contributions.length-1;idx>=0;idx--){
     var entry=campaignState.contributions[idx];
     var who=entry.sender && String(entry.sender).trim()!=='' ? entry.sender.trim() : 'Sem nome';
+    var dFlag = entry.showDate !== false;
+    var aFlag = entry.showAmount === true;
     html+=
      '<div class="contrib-item">'+
       '<div class="contrib-meta">'+
        '<strong>'+Number(entry.amount||0).toLocaleString('pt-PT')+' MT</strong> • '+escapeHtml(who)+
        (entry.wish ? '<div style="color:#705561;margin-top:3px">“'+escapeHtml(entry.wish)+'”</div>' : '')+
+       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+
+        '<button type="button" class="admin-close" style="padding:4px 8px;font-size:11px" onclick="toggleContribFlag(\''+escapeHtml(entry.id)+'\',\'showDate\')">Data: '+(dFlag?'Visível':'Oculta')+'</button>'+
+        '<button type="button" class="admin-close" style="padding:4px 8px;font-size:11px" onclick="toggleContribFlag(\''+escapeHtml(entry.id)+'\',\'showAmount\')">Valor: '+(aFlag?'Visível':'Oculto')+'</button>'+
+       '</div>'+
       '</div>'+
       '<button type="button" class="contrib-del" onclick="removeContribution(\''+escapeHtml(entry.id)+'\')">Remover</button>'+
      '</div>';
@@ -592,7 +638,7 @@ function unlockAdmin(){
   populateCampaignForm();
   renderWallAndAdminList();
  }else{
-  showAdminMessage('adminLockError','Senha incorreta. A senha padrão é 2026.');
+  showAdminMessage('adminLockError','Senha incorreta. Tenta novamente.');
  }
 }
 
@@ -612,11 +658,13 @@ function populateCampaignForm(){
  var e=document.getElementById('admEyebrow');
  var t=document.getElementById('admTitle');
  var s=document.getElementById('admSubtitle');
+ var c=document.getElementById('admCoverUrl');
  var p=document.getElementById('admPhotoUrl');
  if(g) g.value=campaignState.goal;
  if(e) e.value=campaignState.eyebrow;
  if(t) t.value=campaignState.title;
  if(s) s.value=campaignState.subtitle;
+ if(c) c.value=campaignState.coverUrl || '';
  if(p) p.value=campaignState.photoUrl || '';
 }
 
@@ -637,12 +685,16 @@ function addConfirmedContribution(){
  var now=new Date();
  var dateLabel=now.toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'});
 
+ var showDateEl=document.getElementById('admShowDate');
+ var showAmountEl=document.getElementById('admShowAmount');
  campaignState.contributions.push({
   id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
   amount:amount,
   sender:sender,
   wish:wish,
-  dateLabel:dateLabel
+  dateLabel:dateLabel,
+  showDate:showDateEl ? !!showDateEl.checked : true,
+  showAmount:showAmountEl ? !!showAmountEl.checked : false
  });
 
  saveCampaignState();
@@ -652,6 +704,21 @@ function addConfirmedContribution(){
  if(senderInput) senderInput.value='';
  if(wishInput) wishInput.value='';
  showAdminMessage('adminContribStatus','✓ Contribuição de '+amount.toLocaleString('pt-PT')+' MT confirmada e adicionada!');
+}
+
+function toggleContribFlag(id, flag){
+ for(var i=0;i<campaignState.contributions.length;i++){
+  if(campaignState.contributions[i].id===id){
+   if(flag==='showDate'){
+    campaignState.contributions[i].showDate = !(campaignState.contributions[i].showDate !== false);
+   }else if(flag==='showAmount'){
+    campaignState.contributions[i].showAmount = !(campaignState.contributions[i].showAmount === true);
+   }
+   break;
+  }
+ }
+ saveCampaignState();
+ renderCampaignUI();
 }
 
 function removeContribution(id){
@@ -672,6 +739,7 @@ function saveCampaignSettings(){
  var e=document.getElementById('admEyebrow');
  var t=document.getElementById('admTitle');
  var s=document.getElementById('admSubtitle');
+ var c=document.getElementById('admCoverUrl');
  var p=document.getElementById('admPhotoUrl');
 
  var newGoal=g ? Number(g.value) : 50000;
@@ -684,11 +752,39 @@ function saveCampaignSettings(){
  campaignState.eyebrow=(e && e.value.trim()!=='') ? e.value.trim() : defaultState.eyebrow;
  campaignState.title=(t && t.value.trim()!=='') ? t.value.trim() : defaultState.title;
  campaignState.subtitle=(s && s.value.trim()!=='') ? s.value.trim() : defaultState.subtitle;
+ campaignState.coverUrl=c ? c.value.trim() : '';
  campaignState.photoUrl=p ? p.value.trim() : '';
 
  saveCampaignState();
  renderCampaignUI();
  showAdminMessage('adminCampaignStatus','✓ Configurações da campanha guardadas!');
+}
+
+function handleCoverFileUpload(input){
+ if(!input || !input.files || !input.files[0]) return;
+ var file=input.files[0];
+ var reader=new FileReader();
+ reader.onload=function(e){
+  var dataUrl=e.target.result;
+  campaignState.coverUrl=dataUrl;
+  var cInput=document.getElementById('admCoverUrl');
+  if(cInput) cInput.value=dataUrl;
+  saveCampaignState();
+  renderCampaignUI();
+  showAdminMessage('adminCampaignStatus','✓ Capa atualizada a partir da tua galeria!');
+ };
+ reader.readAsDataURL(file);
+}
+
+function clearCoverImage(){
+ campaignState.coverUrl='';
+ var cInput=document.getElementById('admCoverUrl');
+ var fInput=document.getElementById('admCoverFile');
+ if(cInput) cInput.value='';
+ if(fInput) fInput.value='';
+ saveCampaignState();
+ renderCampaignUI();
+ showAdminMessage('adminCampaignStatus','Capa removida — degradê original restaurado.');
 }
 
 function exportCampaignJson(){
@@ -712,6 +808,7 @@ function importCampaignJson(){
    eyebrow:typeof parsed.eyebrow==='string' ? parsed.eyebrow : defaultState.eyebrow,
    title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
    subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
+   coverUrl:typeof parsed.coverUrl==='string' ? parsed.coverUrl : '',
    photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
    contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
   };
