@@ -8,20 +8,103 @@
 :root{--deep:#4a152b;--rose:#9e2a55;--sand:#fff1f5;--gold:#d9a66c;--ink:#361221}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fcf3f6;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--page-bg,#fcf3f6);-webkit-tap-highlight-color:transparent;transition:background .35s ease,color .35s ease}
+.bg-photo-layer{position:fixed;inset:0;pointer-events:none;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity .35s ease}
+.bg-photo-layer.has-photo{opacity:var(--bg-photo-opacity,.22)}
+.bg-anim-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero,main,footer{position:relative;z-index:1}
+.hero-inner{z-index:2}
+.hero-anim-layer{z-index:1}
+.bg-overlay-layer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.hero-overlay-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.overlay-rise{position:absolute;bottom:-48px;opacity:0;white-space:nowrap;pointer-events:none;animation:overlayRise linear infinite;text-shadow:0 4px 14px rgba(0,0,0,.18)}
+@keyframes overlayRise{
+ 0%{transform:translateY(0) scale(.85) rotate(-4deg);opacity:0}
+ 14%{opacity:.95}
+ 86%{opacity:.9}
+ 100%{transform:translateY(-115vh) scale(1.12) rotate(12deg);opacity:0}
+}
+.hero-overlay-rise{position:absolute;bottom:-36px;opacity:0;white-space:nowrap;pointer-events:none;animation:heroOverlayRise linear infinite;text-shadow:0 3px 10px rgba(0,0,0,.22)}
+@keyframes heroOverlayRise{
+ 0%{transform:translateY(0) scale(.85);opacity:0}
+ 15%{opacity:.95}
+ 85%{opacity:.85}
+ 100%{transform:translateY(-390px) scale(1.12);opacity:0}
+}
+.bg-confetti{position:absolute;top:-20px;width:10px;height:6px;border-radius:2px;opacity:.9;animation:confettiFall linear infinite}
+@keyframes confettiFall{
+ 0%{transform:translateY(-20px) rotate(0deg);opacity:0}
+ 12%{opacity:.92}
+ 100%{transform:translateY(112vh) rotate(540deg);opacity:0}
+}
+.bg-diamond{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#ffd6ec,#fde68a);box-shadow:0 0 12px rgba(255,255,255,.9);animation:bgTwinkle 1.9s ease-in-out infinite alternate}
+.bg-shooting-star{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95));border-radius:999px;transform:rotate(-28deg);animation:shootStar linear infinite;opacity:0}
+@keyframes shootStar{
+ 0%{transform:translate(0,0) rotate(-28deg);opacity:0}
+ 12%{opacity:1}
+ 70%{opacity:.85}
+ 100%{transform:translate(-420px,240px) rotate(-28deg);opacity:0}
+}
+.bg-anim-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero,main,footer{position:relative;z-index:1}
+.bg-particle{position:absolute;bottom:-40px;opacity:0;animation-name:bgFloatUp;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes bgFloatUp{
+ 0%{transform:translateY(0) scale(.85) rotate(0deg);opacity:0}
+ 12%{opacity:.85}
+ 88%{opacity:.75}
+ 100%{transform:translateY(-112vh) scale(1.1) rotate(22deg);opacity:0}
+}
+.bg-glitter-dot{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,215,235,.9) 55%,transparent 100%);animation:bgTwinkle 2.6s ease-in-out infinite alternate}
+@keyframes bgTwinkle{
+ 0%{transform:scale(.5);opacity:.15}
+ 50%{transform:scale(1.2);opacity:.95}
+ 100%{transform:scale(.6);opacity:.2}
+}
+.bg-aurora{position:absolute;inset:-25%;background:radial-gradient(circle at 20% 30%,rgba(236,72,153,.18),transparent 45%),radial-gradient(circle at 80% 25%,rgba(167,139,250,.22),transparent 45%),radial-gradient(circle at 50% 80%,rgba(251,191,36,.16),transparent 45%);animation:auroraShift 11s ease-in-out infinite alternate}
+@keyframes auroraShift{
+ 0%{transform:translate(-3%,-2%) scale(1)}
+ 100%{transform:translate(3%,3%) scale(1.08)}
+}
+.bg-bubble{position:absolute;bottom:-50px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.75),rgba(244,114,182,.18) 65%,rgba(255,255,255,.35) 100%);border:1px solid rgba(255,255,255,.5);animation:bgFloatUp linear infinite}
 .hero{min-height:340px;display:flex;align-items:end;padding:28px 20px;color:white;background-color:#4a152b;background-image:linear-gradient(180deg,rgba(46,11,26,.14),rgba(46,11,26,.82)),radial-gradient(ellipse at 75% 22%,#f6c2d6 0 5%,transparent 22%),linear-gradient(155deg,#9e2a55 0%,#d87a9e 43%,#ecc6a8 44%,#6d1d3e 72%,#360c1e 100%);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.hero.cover-design-dots{background-color:#6d1d3e;background-image:radial-gradient(rgba(255,255,255,.32) 2.2px,transparent 2.4px),linear-gradient(135deg,#9e2a55,#ec4899,#f2c288);background-size:22px 22px,cover}
+.hero.cover-design-glitter{background-color:#3a0d22;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#ffd6e7 1.2px,transparent 1.8px),linear-gradient(145deg,#4a152b,#be185d,#d9a66c);background-size:20px 20px,29px 29px,cover;animation:coverGlitterShift 6s linear infinite}
+@keyframes coverGlitterShift{0%{background-position:0 0,0 0,center}100%{background-position:60px 90px,-80px 120px,center}}
+.hero.cover-design-sunset{background-image:linear-gradient(125deg,#4a152b,#e11d48,#fb7185,#fbbf24);background-size:240% 240%;animation:heroGrad 9s ease infinite}
+.hero.cover-design-velvet{background-image:radial-gradient(circle at 25% 25%,rgba(255,182,213,.38),transparent 45%),linear-gradient(160deg,#2b0918,#5c1637,#9e2a55)}
+.hero.cover-design-aurora{background-image:linear-gradient(135deg,#3b0764,#be185d,#0ea5e9,#f59e0b);background-size:260% 260%;animation:heroGrad 10s ease infinite}
+.hero.cover-design-gold{background-image:linear-gradient(140deg,#2d1a08,#7c4a12,#d9a66c,#fde68a)}
+.hero-anim-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero-anim-aurora{position:absolute;inset:-30%;background:conic-gradient(from 45deg,rgba(255,128,181,.35),rgba(242,194,136,.35),rgba(167,139,250,.35),rgba(255,128,181,.35));filter:blur(28px);animation:heroSpin 14s linear infinite}
+@keyframes heroSpin{0%{transform:rotate(0deg) scale(1.1)}100%{transform:rotate(360deg) scale(1.1)}}
+.hero-anim-sunset{position:absolute;inset:0;background:linear-gradient(130deg,#9e2a55,#e11d48,#f59e0b,#ec4899,#4a152b);background-size:300% 300%;animation:heroGrad 9s ease infinite}
+@keyframes heroGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-anim-silk{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,228,236,.42),transparent 45%),radial-gradient(circle at 80% 70%,rgba(242,194,136,.35),transparent 50%),linear-gradient(160deg,#4a152b,#7c1d46,#360c1e);animation:heroPulse 6s ease-in-out infinite alternate}
+@keyframes heroPulse{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+.hero-sparkle{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px #ffe4f1;animation:heroTwinkle 2.2s ease-in-out infinite alternate}
+@keyframes heroTwinkle{0%{opacity:.15;transform:scale(.5)}100%{opacity:1;transform:scale(1.35)}}
+.hero-float{position:absolute;bottom:-24px;opacity:0;animation:heroRise linear infinite}
+@keyframes heroRise{0%{transform:translateY(0) scale(.85);opacity:0}15%{opacity:.9}85%{opacity:.8}100%{transform:translateY(-380px) scale(1.15);opacity:0}}
 .hero:before{content:"";position:absolute;inset:auto -10% -65px;height:180px;background:#f2ccd8;border-radius:50% 50% 0 0;opacity:.75;transform:rotate(-5deg);pointer-events:none}
+.hero.has-custom-cover:before{display:none!important}
 .hero-inner{position:relative;max-width:760px;margin:auto;width:100%}
-.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffe0ec}
-h1{font-size:clamp(38px,8vw,68px);line-height:.98;margin:13px 0 12px;font-weight:500;max-width:650px}
-.hero p{font:15px/1.6 Arial,sans-serif;max-width:500px;color:#fff6f9}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--hero-eyebrow-color,#ffe0ec)}
+h1{font-size:clamp(38px,8vw,68px);line-height:.98;margin:13px 0 12px;font-weight:500;max-width:650px;color:var(--hero-text-color,#ffffff)}
+.hero p{font:15px/1.6 Arial,sans-serif;max-width:500px;color:var(--hero-sub-color,#fff6f9)}
 main{max-width:680px;margin:-22px auto 50px;padding:0 16px;position:relative;z-index:2}
-.panel{background:#fffdfd;border:1px solid #efd5df;border-radius:22px;padding:25px;box-shadow:0 14px 40px rgba(74,21,43,.08);position:relative}
+.panel{background:var(--panel-bg,#fffdfd);border:1px solid var(--panel-border,#efd5df);border-radius:22px;padding:25px;box-shadow:var(--panel-shadow,0 14px 40px rgba(74,21,43,.08));position:relative;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
 .kicker{font:700 11px Arial,sans-serif;letter-spacing:2px;color:#915c71;text-transform:uppercase}
 .amount{font-size:44px;color:var(--deep);margin:8px 0 0}
 .goal{font:13px Arial,sans-serif;color:#7d646f}
 .track{height:12px;background:#f0dfe5;border-radius:20px;overflow:hidden;margin:18px 0 9px}
-.fill{height:100%;width:6%;background:linear-gradient(90deg,#9e2a55,#d9a66c);border-radius:20px;transition:width .35s ease}
+.fill{height:100%;width:6%;background:linear-gradient(90deg,#9e2a55,#d9a66c);border-radius:20px;transition:width .35s ease;position:relative;overflow:hidden}
+.fill.style-pink{background:#e04682}
+.fill.style-gold{background:linear-gradient(90deg,#b8833e,#f2d18b,#c89246)}
+.fill.style-lilac{background:linear-gradient(90deg,#7c3aed,#ec4899)}
+.fill.style-green{background:linear-gradient(90deg,#15803d,#34d399)}
+.fill.style-glitter{background:linear-gradient(120deg,#9e2a55 0%,#ff80b5 25%,#f7d694 50%,#d9468f 75%,#9e2a55 100%);background-size:220% 220%;animation:glitterMove 2.8s linear infinite}
+.fill.style-glitter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1.6px) 0 0/14px 10px,radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.6px) 7px 5px/16px 12px;opacity:.65;pointer-events:none}
+@keyframes glitterMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .row{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;color:#735763}
 .row strong{color:var(--deep)}
 h2{font-size:23px;font-weight:500;margin:26px 0 8px;color:var(--deep)}
@@ -141,13 +224,39 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);bo
 
 footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-serif}
 @media(max-width:420px){.panel{padding:20px}.choices{gap:7px}.choice-pill{font-size:13px}}
+
+.phrase-motion{position:absolute;opacity:0;white-space:nowrap;pointer-events:none;font-weight:700;padding:4px 10px;border-radius:999px}
+.phrase-grad{background:linear-gradient(90deg,#ffffff,#ff9ec7,#fde68a,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.torch-white{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.75)!important}
+.torch-yellow{text-shadow:0 0 10px rgba(254,240,138,.98),0 0 24px rgba(250,204,21,.85)!important}
+.torch-pink{text-shadow:0 0 10px rgba(244,114,182,.98),0 0 24px rgba(236,72,153,.88)!important}
+@keyframes pmRise{0%{bottom:-45px;transform:translateX(0) scale(.85) rotate(0deg);opacity:0}15%{opacity:.98}85%{opacity:.9}100%{bottom:110%;transform:translateX(14px) scale(1.08) rotate(6deg);opacity:0}}
+@keyframes pmRain{0%{top:-45px;transform:translateX(0) rotate(0deg);opacity:0}15%{opacity:.98}85%{opacity:.9}100%{top:110%;transform:translateX(-18px) rotate(-8deg);opacity:0}}
+@keyframes pmSpin{0%{bottom:-45px;transform:rotate(0deg) scale(.8);opacity:0}15%{opacity:.98}85%{opacity:.9}100%{bottom:110%;transform:rotate(360deg) scale(1.12);opacity:0}}
+@keyframes pmGlitterFall{0%{top:-40px;transform:translateX(0) scale(.7);opacity:0}20%{opacity:1}50%{transform:translateX(22px) scale(1.15)}85%{opacity:.9}100%{top:110%;transform:translateX(-16px) scale(.8);opacity:0}}
+
+.hero-title-wrap{position:relative;display:inline-block}
+.hero-title-sparkles{position:absolute;inset:-3px -4px;pointer-events:none;overflow:visible}
+.title-spark{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff,0 0 10px #ff9ec7;opacity:0;animation:titleBlink 1.15s ease-in-out infinite}
+@keyframes titleBlink{0%,100%{opacity:0;transform:scale(.35) rotate(0deg)}45%{opacity:1;transform:scale(1.35) rotate(45deg)}75%{opacity:.35;transform:scale(.7) rotate(90deg)}}
+.title-torch-white{animation:titleTorchWhite 1.6s ease-in-out infinite}
+@keyframes titleTorchWhite{0%,100%{text-shadow:0 0 4px rgba(255,255,255,.35)}45%{text-shadow:0 0 18px rgba(255,255,255,1),0 0 38px rgba(255,255,255,.92),0 0 64px rgba(255,220,240,.75)}75%{text-shadow:0 0 6px rgba(255,255,255,.45)}}
+.title-torch-yellow{animation:titleTorchYellow 1.6s ease-in-out infinite}
+@keyframes titleTorchYellow{0%,100%{text-shadow:0 0 4px rgba(254,240,138,.35)}45%{text-shadow:0 0 18px rgba(254,240,138,1),0 0 38px rgba(250,204,21,.95),0 0 64px rgba(253,224,71,.78)}75%{text-shadow:0 0 6px rgba(254,240,138,.45)}}
+.title-torch-pink{animation:titleTorchPink 1.6s ease-in-out infinite}
+@keyframes titleTorchPink{0%,100%{text-shadow:0 0 4px rgba(244,114,182,.35)}45%{text-shadow:0 0 18px rgba(244,114,182,1),0 0 38px rgba(236,72,153,.95),0 0 64px rgba(249,168,212,.8)}75%{text-shadow:0 0 6px rgba(244,114,182,.45)}}
 </style>
 </head>
 <body>
+<div class="bg-photo-layer" id="bgPhotoLayer" aria-hidden="true"></div>
+<div class="bg-anim-layer" id="bgAnimLayer" aria-hidden="true"></div>
+<div class="bg-overlay-layer" id="bgOverlayLayer" aria-hidden="true"></div>
 <header class="hero">
+ <div class="hero-anim-layer" id="heroAnimLayer" aria-hidden="true"></div>
+ <div class="hero-overlay-layer" id="heroOverlayLayer" aria-hidden="true"></div>
  <div class="hero-inner">
   <div class="eyebrow" id="heroEyebrow">Uma campanha especial</div>
-  <h1 id="heroTitle">My Birthday Present <span aria-hidden="true">🎀</span></h1>
+  <div class="hero-title-wrap"><div class="hero-title-sparkles" id="heroTitleSparkles" aria-hidden="true"></div><h1 id="heroTitle">My Birthday Present <span aria-hidden="true">🎀</span></h1></div>
   <p id="heroSubtitle">Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!</p>
   <div class="hero-photo-wrap" id="heroPhotoWrap">
    <img id="heroPhoto" class="hero-photo" src="" alt="Foto do objetivo de aniversário" onerror="this.parentElement.classList.remove('has-photo')">
@@ -368,6 +477,228 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
      <button type="button" class="admin-btn secondary" style="margin-top:6px" onclick="clearCoverImage()">Remover capa (voltar ao degradê)</button>
     </div>
 
+    <label class="field-label" for="admBarStyle">Estilo da linha de progresso</label>
+    <select id="admBarStyle">
+     <option value="default">Degradê Rosa &amp; Dourado (padrão)</option>
+     <option value="pink">Rosa Choque (cor sólida)</option>
+     <option value="gold">Dourado Luxo</option>
+     <option value="lilac">Degradê Lilás &amp; Rosa</option>
+     <option value="green">Verde Esmeralda</option>
+     <option value="glitter">Brilhante / Glitter ✨</option>
+    </select>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admTextColor">Cor das letras (topo e destaques)</label>
+      <select id="admTextColor">
+       <option value="classic">Branco &amp; Vinho (padrão)</option>
+       <option value="pink">Rosa Choque</option>
+       <option value="rosegold">Rose Gold</option>
+       <option value="gold">Dourado</option>
+       <option value="emerald">Verde Esmeralda</option>
+       <option value="mint">Verde Menta</option>
+       <option value="lilac">Lilás Suave</option>
+       <option value="purple">Roxo Intenso</option>
+       <option value="sky">Azul Céu</option>
+       <option value="noir">Preto Elegante</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admBgColor">Cor de fundo da página</label>
+      <select id="admBgColor">
+       <option value="blush">Rosa Claro (padrão)</option>
+       <option value="cotton">Algodão Doce</option>
+       <option value="lavender">Lavanda</option>
+       <option value="mintbg">Menta Fresca</option>
+       <option value="sage">Verde Sálvia</option>
+       <option value="cream">Creme / Baunilha</option>
+       <option value="peach">Pêssego Suave</option>
+       <option value="skybg">Azul Bebé</option>
+       <option value="lilacbg">Lilás Pastel</option>
+       <option value="dark">Noite Glam (escuro)</option>
+      </select>
+     </div>
+    </div>
+
+    <label class="field-label" for="admBgAnim">Animação de fundo ✨</label>
+    <select id="admBgAnim">
+     <option value="none">Sem animação (limpo)</option>
+     <option value="glitter">Glitter / Brilhos cintilantes ✨</option>
+     <option value="hearts">Corações a subir 💕</option>
+     <option value="stars">Estrelas &amp; Sparkles ⭐</option>
+     <option value="bubbles">Bolhas suaves 🫧</option>
+     <option value="aurora">Aurora degradê animada 🌈</option>
+     <option value="confetti">Confetes coloridos 🎉</option>
+     <option value="diamonds">Chuva de diamantes 💎</option>
+     <option value="shooting">Estrelas cadentes 🌠</option>
+    </select>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admCoverAnim">Animação da capa (topo)</label>
+      <select id="admCoverAnim">
+       <option value="none">Sem animação (foto/padrão)</option>
+       <option value="glitter">Glitter dourado &amp; rosa ✨</option>
+       <option value="aurora">Aurora giratória 🌈</option>
+       <option value="sunset">Degradê pôr do sol 🌅</option>
+       <option value="hearts">Corações na capa 💕</option>
+       <option value="silk">Seda cintilante 🎀</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admFontStyle">Fonte do texto</label>
+      <select id="admFontStyle">
+       <option value="classic">Clássica (Georgia / Serif)</option>
+       <option value="modern">Moderna (Sans limpa)</option>
+       <option value="editorial">Editorial (Elegante)</option>
+       <option value="playful">Divertida (Arredondada)</option>
+       <option value="mono">Minimalista (Tech/Mono)</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admBgColorPicker">Roda / Seletor de cor de fundo</label>
+      <input id="admBgColorPicker" type="color" value="#fcf3f6" style="height:46px;padding:4px;cursor:pointer">
+     </div>
+     <div>
+      <label class="field-label" for="admBgMode">Modo de fundo</label>
+      <select id="admBgMode">
+       <option value="preset">Tons prontos (lista ao lado)</option>
+       <option value="custom">Cor exata do seletor</option>
+       <option value="gradient">Degradê com a cor do seletor</option>
+      </select>
+     </div>
+    </div>
+
+    <label class="field-label" for="admBgPhotoUrl">Foto de fundo da página (link https:// ou upload)</label>
+    <input id="admBgPhotoUrl" type="text" placeholder="https://...">
+    <input id="admBgPhotoFile" type="file" accept="image/*" style="font:13px Arial,sans-serif;color:var(--ink);margin-top:6px" onchange="handleBgPhotoUpload(this)">
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admPanelStyle">Estilo do quadrado "A nossa meta"</label>
+      <select id="admPanelStyle">
+       <option value="default">Clássico Rosa Suave</option>
+       <option value="glass">Vidro Translúcido (Glass)</option>
+       <option value="gold">Borda Dourada Luxo ✨</option>
+       <option value="berry">Vinho / Berry Glam</option>
+       <option value="dark">Noite Elegante</option>
+       <option value="mint">Menta Pastel</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admOverlayTarget">Onde sobe a animação extra</label>
+      <select id="admOverlayTarget">
+       <option value="none">Desligada</option>
+       <option value="both">Sobre a capa E no fundo</option>
+       <option value="hero">Só sobreposta na capa (foto/vídeo)</option>
+       <option value="page">Só no fundo da página</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admOverlayPreset">Modelo de subida (emojis / estilo)</label>
+      <select id="admOverlayPreset">
+       <option value="hearts">Corações &amp; Brilhos (💗💕✨)</option>
+       <option value="birthday">Aniversário Glam (🎂🎀🥂✨)</option>
+       <option value="glitter">Pó de Glitter &amp; Estrelas (✨🌟💫✦)</option>
+       <option value="flowers">Flores &amp; Borboletas (🌸🦋🌷💐)</option>
+       <option value="custom">Personalizado (usa o campo ao lado)</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admOverlayCustom">Emojis ou frase a subir</label>
+      <input id="admOverlayCustom" type="text" placeholder="Ex.: 🎀💖 ou Parabéns Mónica!">
+     </div>
+    </div>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admCoverDesign">Estilo da capa (bolinhas, glitter, etc.)</label>
+      <select id="admCoverDesign">
+       <option value="default">Padrão Rosa &amp; Dourado</option>
+       <option value="dots">Bolinhas (Polka Dots) ⚪</option>
+       <option value="glitter">Glitter Cintilante ✨</option>
+       <option value="sunset">Pôr do Sol 🌅</option>
+       <option value="velvet">Veludo Vinho 🍷</option>
+       <option value="aurora">Aurora Colorida 🌈</option>
+       <option value="gold">Dourado Luxo ✨</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admPanelDots">Bolinhas sobre a foto/quadrado</label>
+      <select id="admPanelDots">
+       <option value="off">Desligado</option>
+       <option value="on">Ativado (bolinhas suaves)</option>
+      </select>
+     </div>
+    </div>
+
+    <label class="field-label" for="admPanelPhotoFile">Upload de foto para o quadrado da meta / fundo</label>
+    <input id="admPanelPhotoFile" type="file" accept="image/*" style="font:13px Arial,sans-serif;color:var(--ink)" onchange="handleBgPhotoUpload(this)">
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admPhraseMotion">Movimento da frase na capa</label>
+      <select id="admPhraseMotion">
+       <option value="rise">A subir</option>
+       <option value="rain">A chover (tela toda)</option>
+       <option value="spin">A girar</option>
+       <option value="glitter">A cair tipo glitter</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admPhraseSpeed">Velocidade</label>
+      <select id="admPhraseSpeed">
+       <option value="slow">Lento</option>
+       <option value="medium">Médio</option>
+       <option value="fast">Rápido</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admPhraseInterval">Intervalo (1 a cada X seg.)</label>
+      <input id="admPhraseInterval" type="number" min="1" max="30" step="1" placeholder="Ex.: 3">
+     </div>
+     <div>
+      <label class="field-label" for="admPhraseColor">Cor / Degradê da frase</label>
+      <select id="admPhraseColor">
+       <option value="gradient">Degradê Glam ✨</option>
+       <option value="white">Branco</option>
+       <option value="pink">Rosa</option>
+       <option value="gold">Dourado</option>
+       <option value="lilac">Lilás</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="admin-grid-2">
+     <div>
+      <label class="field-label" for="admPhraseFont">Fonte da frase</label>
+      <select id="admPhraseFont">
+       <option value="classic">Clássica (Georgia)</option>
+       <option value="modern">Moderna (Sans)</option>
+       <option value="playful">Divertida</option>
+       <option value="mono">Mono</option>
+      </select>
+     </div>
+     <div>
+      <label class="field-label" for="admTorchGlow">Lanterna nas letras</label>
+      <select id="admTorchGlow">
+       <option value="none">Desligada</option>
+       <option value="white">Luz Branca 🔦</option>
+       <option value="yellow">Luz Amarela 💡</option>
+       <option value="pink">Luz Rosa 🩷</option>
+      </select>
+     </div>
+    </div>
+
     <label class="field-label" for="admPhotoUrl">Link de foto do objetivo (opcional — deixa vazio para não mostrar)</label>
     <input id="admPhotoUrl" type="text" placeholder="https://...">
 
@@ -378,7 +709,7 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
    </div>
 
    <div class="admin-pane" id="tab-backup">
-    <p class="note">Como este site funciona no navegador usando <strong>localStorage</strong>, podes exportar um backup JSON para guardar ou colar num novo dispositivo/versão do arquivo.</p>
+    <p class="note">O teu site está ligado ao <strong>Firebase Realtime Database</strong> — tudo o que mudas no Admin atualiza para toda a gente em tempo real. Podes ainda exportar um backup JSON quando quiseres.</p>
     <div class="admin-row-actions">
      <button type="button" class="admin-btn secondary" onclick="exportCampaignJson()">Exportar JSON</button>
      <button type="button" class="admin-btn secondary" onclick="importCampaignJson()">Importar JSON</button>
@@ -395,7 +726,9 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
 <script>
 // Senha padrao do painel de administracao (podes alterar aqui se quiseres)
 var ADMIN_PASSCODE='181803';
-var STORAGE_KEY='my_birthday_present_state_v8';
+var STORAGE_KEY='my_birthday_present_state_v17';
+var FIREBASE_URL='https://my-birthday-present-7458e-default-rtdb.firebaseio.com/campaignState.json';
+var isSyncingFirebase=false;
 var adminUnlocked=false;
 
 var defaultState={
@@ -404,6 +737,27 @@ var defaultState={
  title:'My Birthday Present 🎀',
  subtitle:'Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!',
  coverUrl:'',
+ barStyle:'default',
+ textColor:'classic',
+ bgColor:'blush',
+ bgAnim:'none',
+ coverAnim:'none',
+ fontStyle:'classic',
+ bgMode:'preset',
+ bgCustomColor:'#fcf3f6',
+ bgPhotoUrl:'',
+ panelStyle:'default',
+ overlayTarget:'none',
+ overlayPreset:'hearts',
+ overlayCustom:'',
+ coverDesign:'default',
+ panelDots:'off',
+ phraseMotion:'rise',
+ phraseSpeed:'medium',
+ phraseInterval:3,
+ phraseColor:'gradient',
+ phraseFont:'classic',
+ torchGlow:'none',
  photoUrl:'',
  contributions:[
   { id:'c_1', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026', showDate:false, showAmount:false },
@@ -426,6 +780,27 @@ function loadCampaignState(){
    title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
    subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
    coverUrl:typeof parsed.coverUrl==='string' ? parsed.coverUrl : '',
+   barStyle:typeof parsed.barStyle==='string' ? parsed.barStyle : 'default',
+   textColor:typeof parsed.textColor==='string' ? parsed.textColor : 'classic',
+   bgColor:typeof parsed.bgColor==='string' ? parsed.bgColor : 'blush',
+   bgAnim:typeof parsed.bgAnim==='string' ? parsed.bgAnim : 'none',
+   coverAnim:typeof parsed.coverAnim==='string' ? parsed.coverAnim : 'none',
+   fontStyle:typeof parsed.fontStyle==='string' ? parsed.fontStyle : 'classic',
+   bgMode:typeof parsed.bgMode==='string' ? parsed.bgMode : 'preset',
+   bgCustomColor:typeof parsed.bgCustomColor==='string' ? parsed.bgCustomColor : '#fcf3f6',
+   bgPhotoUrl:typeof parsed.bgPhotoUrl==='string' ? parsed.bgPhotoUrl : '',
+   panelStyle:typeof parsed.panelStyle==='string' ? parsed.panelStyle : 'default',
+   overlayTarget:typeof parsed.overlayTarget==='string' ? parsed.overlayTarget : 'none',
+   overlayPreset:typeof parsed.overlayPreset==='string' ? parsed.overlayPreset : 'hearts',
+   overlayCustom:typeof parsed.overlayCustom==='string' ? parsed.overlayCustom : '',
+   coverDesign:typeof parsed.coverDesign==='string' ? parsed.coverDesign : 'default',
+   panelDots:typeof parsed.panelDots==='string' ? parsed.panelDots : 'off',
+   phraseMotion:typeof parsed.phraseMotion==='string' ? parsed.phraseMotion : 'rise',
+   phraseSpeed:typeof parsed.phraseSpeed==='string' ? parsed.phraseSpeed : 'medium',
+   phraseInterval:Number(parsed.phraseInterval)>0 ? Number(parsed.phraseInterval) : 3,
+   phraseColor:typeof parsed.phraseColor==='string' ? parsed.phraseColor : 'gradient',
+   phraseFont:typeof parsed.phraseFont==='string' ? parsed.phraseFont : 'classic',
+   torchGlow:typeof parsed.torchGlow==='string' ? parsed.torchGlow : 'none',
    photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
    contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
   };
@@ -438,6 +813,71 @@ function saveCampaignState(){
  try{
   localStorage.setItem(STORAGE_KEY,JSON.stringify(campaignState));
  }catch(e){}
+ pushStateToFirebase();
+}
+
+function pushStateToFirebase(){
+ if(typeof fetch!=='function' || !FIREBASE_URL) return;
+ fetch(FIREBASE_URL,{
+  method:'PUT',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(campaignState)
+ }).catch(function(err){
+  console.warn('Erro ao guardar no Firebase:',err);
+ });
+}
+
+function loadStateFromFirebase(){
+ if(typeof fetch!=='function' || !FIREBASE_URL || isSyncingFirebase) return;
+ isSyncingFirebase=true;
+ fetch(FIREBASE_URL,{cache:'no-store'})
+  .then(function(res){ return res.json(); })
+  .then(function(parsed){
+   if(parsed && typeof parsed==='object'){
+    campaignState={
+     goal:Number(parsed.goal)>0 ? Number(parsed.goal) : defaultState.goal,
+     eyebrow:typeof parsed.eyebrow==='string' ? parsed.eyebrow : defaultState.eyebrow,
+     title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
+     subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
+     coverUrl:typeof parsed.coverUrl==='string' ? parsed.coverUrl : '',
+   barStyle:typeof parsed.barStyle==='string' ? parsed.barStyle : 'default',
+   textColor:typeof parsed.textColor==='string' ? parsed.textColor : 'classic',
+   bgColor:typeof parsed.bgColor==='string' ? parsed.bgColor : 'blush',
+   bgAnim:typeof parsed.bgAnim==='string' ? parsed.bgAnim : 'none',
+   coverAnim:typeof parsed.coverAnim==='string' ? parsed.coverAnim : 'none',
+   fontStyle:typeof parsed.fontStyle==='string' ? parsed.fontStyle : 'classic',
+   bgMode:typeof parsed.bgMode==='string' ? parsed.bgMode : 'preset',
+   bgCustomColor:typeof parsed.bgCustomColor==='string' ? parsed.bgCustomColor : '#fcf3f6',
+   bgPhotoUrl:typeof parsed.bgPhotoUrl==='string' ? parsed.bgPhotoUrl : '',
+   panelStyle:typeof parsed.panelStyle==='string' ? parsed.panelStyle : 'default',
+   overlayTarget:typeof parsed.overlayTarget==='string' ? parsed.overlayTarget : 'none',
+   overlayPreset:typeof parsed.overlayPreset==='string' ? parsed.overlayPreset : 'hearts',
+   overlayCustom:typeof parsed.overlayCustom==='string' ? parsed.overlayCustom : '',
+   coverDesign:typeof parsed.coverDesign==='string' ? parsed.coverDesign : 'default',
+   panelDots:typeof parsed.panelDots==='string' ? parsed.panelDots : 'off',
+   phraseMotion:typeof parsed.phraseMotion==='string' ? parsed.phraseMotion : 'rise',
+   phraseSpeed:typeof parsed.phraseSpeed==='string' ? parsed.phraseSpeed : 'medium',
+   phraseInterval:Number(parsed.phraseInterval)>0 ? Number(parsed.phraseInterval) : 3,
+   phraseColor:typeof parsed.phraseColor==='string' ? parsed.phraseColor : 'gradient',
+   phraseFont:typeof parsed.phraseFont==='string' ? parsed.phraseFont : 'classic',
+   torchGlow:typeof parsed.torchGlow==='string' ? parsed.torchGlow : 'none',
+     photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
+     contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
+    };
+    try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(campaignState)); }catch(e){}
+    renderCampaignUI();
+    if(adminUnlocked){ populateCampaignForm(); }
+   }else{
+    // Se a base de dados ainda estiver vazia (null), envia o estado inicial para o Firebase
+    pushStateToFirebase();
+   }
+  })
+  .catch(function(err){
+   console.warn('Erro ao ler do Firebase:',err);
+  })
+  .finally(function(){
+   isSyncingFirebase=false;
+  });
 }
 
 function escapeHtml(str){
@@ -449,7 +889,414 @@ function escapeHtml(str){
   .replace(/'/g,'&#39;');
 }
 
+var TEXT_COLOR_PRESETS={
+ classic:{hero:'#ffffff',eyebrow:'#ffe0ec',sub:'#fff6f9',deep:'#4a152b',ink:'#361221'},
+ pink:{hero:'#ff85c0',eyebrow:'#ffd6e7',sub:'#fff0f6',deep:'#be185d',ink:'#831843'},
+ rosegold:{hero:'#f4c2c2',eyebrow:'#fde2e4',sub:'#fff1f2',deep:'#9d4edd',ink:'#4a1c2d'},
+ gold:{hero:'#ffd666',eyebrow:'#fff1b8',sub:'#fffbe6',deep:'#9a6700',ink:'#5c3d00'},
+ emerald:{hero:'#6ee7b7',eyebrow:'#d1fae5',sub:'#ecfdf5',deep:'#047857',ink:'#064e3b'},
+ mint:{hero:'#a7f3d0',eyebrow:'#d1fae5',sub:'#f0fdf4',deep:'#0f766e',ink:'#134e4a'},
+ lilac:{hero:'#ddd6fe',eyebrow:'#ede9fe',sub:'#f5f3ff',deep:'#6d28d9',ink:'#4c1d95'},
+ purple:{hero:'#c4b5fd',eyebrow:'#ede9fe',sub:'#faf5ff',deep:'#5b21b6',ink:'#2e1065'},
+ sky:{hero:'#bae6fd',eyebrow:'#e0f2fe',sub:'#f0f9ff',deep:'#0369a1',ink:'#0c4a6e'},
+ noir:{hero:'#f8fafc',eyebrow:'#e2e8f0',sub:'#f1f5f9',deep:'#0f172a',ink:'#1e293b'}
+};
+
+var BG_COLOR_PRESETS={
+ blush:'#fcf3f6',
+ cotton:'#ffe4f1',
+ lavender:'#f3e8ff',
+ mintbg:'#ecfdf5',
+ sage:'#eef6f0',
+ cream:'#fffbeb',
+ peach:'#fff1e6',
+ skybg:'#eff6ff',
+ lilacbg:'#f5f3ff',
+ dark:'#1f1024'
+};
+
+var lastRenderedBgAnim='';
+
+var FONT_PRESETS={
+ classic:"Georgia,'Times New Roman',serif",
+ modern:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
+ editorial:"Palatino,'Book Antiqua',Georgia,serif",
+ playful:"'Trebuchet MS','Comic Sans MS',Arial,sans-serif",
+ mono:"'Courier New',Courier,monospace"
+};
+
+var lastRenderedHeroAnim='';
+
+function applyFontStyle(){
+ var fKey=campaignState.fontStyle || 'classic';
+ var stack=FONT_PRESETS[fKey] || FONT_PRESETS.classic;
+ document.body.style.fontFamily=stack;
+}
+
+function renderHeroAnimation(anim){
+ var layer=document.getElementById('heroAnimLayer');
+ var heroEl=document.querySelector('.hero');
+ if(!layer) return;
+ if(anim!==lastRenderedHeroAnim){
+  lastRenderedHeroAnim=anim;
+  layer.innerHTML='';
+  if(anim==='aurora'){
+   var a=document.createElement('div');
+   a.className='hero-anim-aurora';
+   layer.appendChild(a);
+  }else if(anim==='sunset'){
+   var s=document.createElement('div');
+   s.className='hero-anim-sunset';
+   layer.appendChild(s);
+  }else if(anim==='silk'){
+   var k=document.createElement('div');
+   k.className='hero-anim-silk';
+   layer.appendChild(k);
+  }else if(anim==='glitter'){
+   for(var g=0;g<24;g++){
+    var d=document.createElement('span');
+    d.className='hero-sparkle';
+    var sz=2+Math.random()*5;
+    d.style.width=sz+'px';
+    d.style.height=sz+'px';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.top=(Math.random()*100)+'%';
+    d.style.animationDuration=(1.3+Math.random()*2)+'s';
+    d.style.animationDelay=(Math.random()*2)+'s';
+    layer.appendChild(d);
+   }
+  }else if(anim==='hearts'){
+   var hSymbols=['💗','💕','💖','✨'];
+   for(var h=0;h<12;h++){
+    var el=document.createElement('span');
+    el.className='hero-float';
+    el.textContent=hSymbols[h%hSymbols.length];
+    el.style.left=(Math.random()*92)+'%';
+    el.style.fontSize=(13+Math.random()*13)+'px';
+    el.style.animationDuration=(4.5+Math.random()*5)+'s';
+    el.style.animationDelay=(Math.random()*4)+'s';
+    layer.appendChild(el);
+   }
+  }
+ }
+ if(heroEl){
+  if(anim && anim!=='none'){
+   heroEl.classList.add('has-custom-cover');
+  }else if(!((campaignState.coverUrl||'').trim())){
+   heroEl.classList.remove('has-custom-cover');
+  }
+ }
+}
+
+var PANEL_PRESETS={
+ default:{bg:'#fffdfd',border:'#efd5df',shadow:'0 14px 40px rgba(74,21,43,.08)'},
+ glass:{bg:'rgba(255,253,253,.78)',border:'rgba(255,255,255,.85)',shadow:'0 18px 44px rgba(74,21,43,.14)'},
+ gold:{bg:'#fffdf7',border:'#e5be76',shadow:'0 14px 40px rgba(184,131,62,.22)'},
+ berry:{bg:'#fff5f8',border:'#e11d74',shadow:'0 14px 40px rgba(158,42,85,.18)'},
+ dark:{bg:'#26142b',border:'#70325d',shadow:'0 18px 44px rgba(0,0,0,.35)'},
+ mint:{bg:'#f4fdf9',border:'#99e2c5',shadow:'0 14px 40px rgba(15,118,110,.12)'}
+};
+
+var OVERLAY_PRESETS={
+ hearts:['💗','💕','💖','✨'],
+ birthday:['🎂','🎀','🥂','✨','🎉'],
+ glitter:['✨','🌟','💫','✦'],
+ flowers:['🌸','🦋','🌷','💐']
+};
+
+var lastOverlaySig='';
+
+function getOverlayTokens(){
+ var preset=campaignState.overlayPreset || 'hearts';
+ var custom=(campaignState.overlayCustom || '').trim();
+ if(preset==='custom' && custom) return [custom];
+ if(custom && preset==='custom') return [custom];
+ var base=OVERLAY_PRESETS[preset] || OVERLAY_PRESETS.hearts;
+ if(custom) return base.concat([custom]);
+ return base;
+}
+
+var phraseIntervalTimer=null;
+
+function applyCoverAndPanelExtras(){
+ var heroEl=document.querySelector('.hero');
+ if(heroEl){
+  heroEl.classList.remove('cover-design-dots','cover-design-glitter','cover-design-sunset','cover-design-velvet','cover-design-aurora','cover-design-gold');
+  var cd=campaignState.coverDesign || 'default';
+  if(cd!=='default') heroEl.classList.add('cover-design-'+cd);
+ }
+ var panelEl=document.querySelector('.panel');
+ if(panelEl){
+  if(campaignState.panelDots==='on'){
+   panelEl.style.backgroundImage='radial-gradient(rgba(158,42,85,.14) 1.6px,transparent 1.8px)';
+   panelEl.style.backgroundSize='18px 18px';
+  }else{
+   panelEl.style.backgroundImage='';
+   panelEl.style.backgroundSize='';
+  }
+ }
+}
+
+function spawnPhraseParticle(layer, text){
+ if(!layer || !text) return;
+ var el=document.createElement('span');
+ var motion=campaignState.phraseMotion || 'rise';
+ var colorMode=campaignState.phraseColor || 'gradient';
+ var torch=campaignState.torchGlow || 'none';
+ var fontKey=campaignState.phraseFont || 'classic';
+ var speedMap={slow:11,medium:7,fast:4};
+ var dur=speedMap[campaignState.phraseSpeed] || 7;
+ var animName=(motion==='rain')?'pmRain':(motion==='spin')?'pmSpin':(motion==='glitter')?'pmGlitterFall':'pmRise';
+
+ el.className='phrase-motion'+(colorMode==='gradient'?' phrase-grad':'')+(torch!=='none'?' torch-'+torch:'');
+ el.textContent=text;
+ el.style.left=(4+Math.random()*84)+'%';
+ el.style.fontFamily=FONT_PRESETS[fontKey] || FONT_PRESETS.classic;
+ el.style.fontSize=(14+Math.random()*6)+'px';
+ if(colorMode!=='gradient'){
+  var colMap={white:'#ffffff',pink:'#ff9ec7',gold:'#fde68a',lilac:'#ddd6fe'};
+  el.style.color=colMap[colorMode] || '#ffffff';
+ }
+ el.style.animation=animName+' '+dur+'s linear forwards';
+ layer.appendChild(el);
+ setTimeout(function(){ if(el && el.parentNode) el.parentNode.removeChild(el); }, dur*1000+250);
+}
+
+function renderOverlayAnimations(){
+ applyCoverAndPanelExtras();
+ var target=campaignState.overlayTarget || 'none';
+ var tokens=getOverlayTokens();
+ var sig=target+'|'+tokens.join(',');
+ var bgLayer=document.getElementById('bgOverlayLayer');
+ var heroLayer=document.getElementById('heroOverlayLayer');
+ if(sig===lastOverlaySig) return;
+ lastOverlaySig=sig;
+ if(bgLayer) bgLayer.innerHTML='';
+ if(heroLayer) heroLayer.innerHTML='';
+ if(target==='none') return;
+
+ var showHero=(target==='hero' || target==='both');
+ var showPage=(target==='page' || target==='both');
+
+ if(showHero && heroLayer){
+  for(var h=0;h<12;h++){
+   var el=document.createElement('span');
+   el.className='hero-overlay-rise';
+   el.textContent=tokens[h%tokens.length];
+   el.style.left=(4+Math.random()*88)+'%';
+   el.style.fontSize=(tokens[h%tokens.length].length>4 ? '13px' : (15+Math.random()*13)+'px');
+   el.style.animationDuration=(4.5+Math.random()*5.5)+'s';
+   el.style.animationDelay=(Math.random()*4)+'s';
+   heroLayer.appendChild(el);
+  }
+ }
+ if(phraseIntervalTimer){ clearInterval(phraseIntervalTimer); phraseIntervalTimer=null; }
+ var phraseText=(campaignState.overlayCustom || '').trim();
+ if(phraseText && target!=='none'){
+  var sec=Math.max(1,Math.min(30,Number(campaignState.phraseInterval)||3));
+  var targetLayer=(target==='hero' || target==='both') ? heroLayer : bgLayer;
+  spawnPhraseParticle(targetLayer,phraseText);
+  phraseIntervalTimer=setInterval(function(){
+   spawnPhraseParticle(targetLayer,phraseText);
+  },sec*1000);
+ }
+ if(showPage && bgLayer){
+  for(var p=0;p<16;p++){
+   var bp=document.createElement('span');
+   bp.className='overlay-rise';
+   bp.textContent=tokens[p%tokens.length];
+   bp.style.left=(3+Math.random()*90)+'%';
+   bp.style.fontSize=(tokens[p%tokens.length].length>4 ? '14px' : (16+Math.random()*16)+'px');
+   bp.style.animationDuration=(7+Math.random()*8)+'s';
+   bp.style.animationDelay=(Math.random()*7)+'s';
+   bgLayer.appendChild(bp);
+  }
+ }
+}
+
+function applyVisualTheme(){
+ applyFontStyle();
+ var tKey=campaignState.textColor || 'classic';
+ var bKey=campaignState.bgColor || 'blush';
+ var t=TEXT_COLOR_PRESETS[tKey] || TEXT_COLOR_PRESETS.classic;
+ var bg=BG_COLOR_PRESETS[bKey] || BG_COLOR_PRESETS.blush;
+ var root=document.documentElement;
+ root.style.setProperty('--hero-text-color',t.hero);
+ root.style.setProperty('--hero-eyebrow-color',t.eyebrow);
+ root.style.setProperty('--hero-sub-color',t.sub);
+ root.style.setProperty('--deep',t.deep);
+ root.style.setProperty('--ink',t.ink);
+ root.style.setProperty('--page-bg',bg);
+ var mode=campaignState.bgMode || 'preset';
+ var customHex=campaignState.bgCustomColor || '#fcf3f6';
+ var finalBg=bg;
+ if(mode==='custom'){
+  finalBg=customHex;
+ }else if(mode==='gradient'){
+  finalBg='linear-gradient(160deg,'+customHex+' 0%,'+bg+' 100%)';
+ }
+ root.style.setProperty('--page-bg',finalBg);
+ document.body.style.background=finalBg;
+
+ var ps=PANEL_PRESETS[campaignState.panelStyle || 'default'] || PANEL_PRESETS.default;
+ root.style.setProperty('--panel-bg',ps.bg);
+ root.style.setProperty('--panel-border',ps.border);
+ root.style.setProperty('--panel-shadow',ps.shadow);
+
+ var bgPhotoEl=document.getElementById('bgPhotoLayer');
+ var bgPhotoUrl=(campaignState.bgPhotoUrl || '').trim();
+ if(bgPhotoEl){
+  if(bgPhotoUrl && (/^https?:\/\//i.test(bgPhotoUrl) || /^data:image\//i.test(bgPhotoUrl))){
+   bgPhotoEl.style.backgroundImage="url('"+bgPhotoUrl.replace(/'/g,"%27")+"')";
+   bgPhotoEl.classList.add('has-photo');
+  }else{
+   bgPhotoEl.style.backgroundImage='';
+   bgPhotoEl.classList.remove('has-photo');
+  }
+ }
+
+ renderBgAnimation(campaignState.bgAnim || 'none');
+ renderOverlayAnimations();
+}
+
+function renderBgAnimation(anim){
+ var layer=document.getElementById('bgAnimLayer');
+ if(!layer || anim===lastRenderedBgAnim) return;
+ lastRenderedBgAnim=anim;
+ layer.innerHTML='';
+ if(anim==='none') return;
+
+ if(anim==='aurora'){
+  var au=document.createElement('div');
+  au.className='bg-aurora';
+  layer.appendChild(au);
+  return;
+ }
+
+ if(anim==='glitter'){
+  for(var g=0;g<34;g++){
+   var dot=document.createElement('span');
+   dot.className='bg-glitter-dot';
+   var size=3+Math.random()*6;
+   dot.style.width=size+'px';
+   dot.style.height=size+'px';
+   dot.style.left=(Math.random()*100)+'%';
+   dot.style.top=(Math.random()*100)+'%';
+   dot.style.animationDuration=(1.6+Math.random()*2.6)+'s';
+   dot.style.animationDelay=(Math.random()*2.5)+'s';
+   layer.appendChild(dot);
+  }
+  return;
+ }
+
+ if(anim==='bubbles'){
+  for(var bu=0;bu<16;bu++){
+   var bub=document.createElement('span');
+   bub.className='bg-bubble';
+   var bsz=14+Math.random()*34;
+   bub.style.width=bsz+'px';
+   bub.style.height=bsz+'px';
+   bub.style.left=(Math.random()*96)+'%';
+   bub.style.animationDuration=(8+Math.random()*9)+'s';
+   bub.style.animationDelay=(Math.random()*8)+'s';
+   layer.appendChild(bub);
+  }
+  return;
+ }
+
+ if(anim==='confetti'){
+  var cols=['#ff69b4','#ffd166','#06d6a0','#9b5de5','#f15bb5','#ffffff'];
+  for(var cf=0;cf<28;cf++){
+   var cEl=document.createElement('span');
+   cEl.className='bg-confetti';
+   cEl.style.background=cols[cf%cols.length];
+   cEl.style.left=(Math.random()*98)+'%';
+   cEl.style.animationDuration=(5+Math.random()*6)+'s';
+   cEl.style.animationDelay=(Math.random()*5)+'s';
+   layer.appendChild(cEl);
+  }
+  return;
+ }
+ if(anim==='diamonds'){
+  for(var dm=0;dm<26;dm++){
+   var dEl=document.createElement('span');
+   dEl.className='bg-diamond';
+   dEl.style.left=(Math.random()*98)+'%';
+   dEl.style.top=(Math.random()*96)+'%';
+   dEl.style.animationDuration=(1.4+Math.random()*2.2)+'s';
+   dEl.style.animationDelay=(Math.random()*2)+'s';
+   layer.appendChild(dEl);
+  }
+  return;
+ }
+ if(anim==='shooting'){
+  for(var sh=0;sh<6;sh++){
+   var sEl=document.createElement('span');
+   sEl.className='bg-shooting-star';
+   sEl.style.left=(35+Math.random()*65)+'%';
+   sEl.style.top=(Math.random()*45)+'%';
+   sEl.style.animationDuration=(3.2+Math.random()*3.5)+'s';
+   sEl.style.animationDelay=(Math.random()*6)+'s';
+   layer.appendChild(sEl);
+  }
+  return;
+ }
+ var symbols=(anim==='hearts')
+  ? ['💗','💕','💖','💓','🌸']
+  : ['✨','⭐','🌟','💫','✦'];
+ var count=18;
+ for(var i=0;i<count;i++){
+  var p=document.createElement('span');
+  p.className='bg-particle';
+  p.textContent=symbols[i%symbols.length];
+  p.style.left=(Math.random()*94)+'%';
+  p.style.fontSize=(14+Math.random()*16)+'px';
+  p.style.animationDuration=(7+Math.random()*8)+'s';
+  p.style.animationDelay=(Math.random()*7)+'s';
+  layer.appendChild(p);
+ }
+}
+
+
+function applyTitleTorchAndSparkles(){
+ var h1=document.getElementById('heroTitle');
+ var spLayer=document.getElementById('heroTitleSparkles');
+ if(!h1 || !spLayer) return;
+ h1.classList.remove('title-torch-white','title-torch-yellow','title-torch-pink');
+ var torch=campaignState.torchGlow || 'none';
+ if(torch==='white') h1.classList.add('title-torch-white');
+ else if(torch==='yellow') h1.classList.add('title-torch-yellow');
+ else if(torch==='pink') h1.classList.add('title-torch-pink');
+
+ spLayer.innerHTML='';
+ if(torch==='none') return;
+ var colorMap={white:'#ffffff',yellow:'#fef08a',pink:'#f9a8d4'};
+ var glowMap={white:'0 0 10px #fff,0 0 22px #fff',yellow:'0 0 10px #fde047,0 0 22px #facc15',pink:'0 0 10px #f472b6,0 0 22px #ec4899'};
+ var edgeCount=34;
+ for(var i=0;i<edgeCount;i++){
+  var dot=document.createElement('span');
+  dot.className='title-spark';
+  var sz=2.2+Math.random()*2.4;
+  dot.style.width=sz+'px';
+  dot.style.height=sz+'px';
+  dot.style.background=colorMap[torch] || '#fff';
+  dot.style.boxShadow=glowMap[torch] || glowMap.white;
+  var side=i%4;
+  var pos=Math.random()*100;
+  var jitter=(Math.random()*6-3);
+  if(side===0){ dot.style.top=jitter+'px'; dot.style.left=pos+'%'; }
+  else if(side===1){ dot.style.bottom=jitter+'px'; dot.style.left=pos+'%'; }
+  else if(side===2){ dot.style.left=jitter+'px'; dot.style.top=pos+'%'; }
+  else{ dot.style.right=jitter+'px'; dot.style.top=pos+'%'; }
+  dot.style.animationDuration=(0.65+Math.random()*1.15)+'s';
+  dot.style.animationDelay=(Math.random()*1.4)+'s';
+  spLayer.appendChild(dot);
+ }
+}
+
 function renderCampaignUI(){
+ applyTitleTorchAndSparkles();
+ applyVisualTheme();
  var total=0;
  for(var i=0;i<campaignState.contributions.length;i++){
   total+=Number(campaignState.contributions[i].amount)||0;
@@ -471,7 +1318,10 @@ function renderCampaignUI(){
   trackEl.setAttribute('aria-valuemax',String(goal));
   trackEl.setAttribute('aria-valuenow',String(total));
  }
- if(fillEl) fillEl.style.width=pct+'%';
+ if(fillEl){
+  fillEl.style.width=pct+'%';
+  fillEl.className='fill'+(campaignState.barStyle && campaignState.barStyle!=='default' ? ' style-'+campaignState.barStyle : '');
+ }
  if(pctEl) pctEl.textContent=pct+'% alcançado';
  if(countEl) countEl.textContent=count+(count===1?' contribuição confirmada':' contribuições confirmadas');
 
@@ -489,10 +1339,12 @@ function renderCampaignUI(){
  if(heroEl){
   var cUrl=(campaignState.coverUrl||'').trim();
   if(cUrl && (/^https?:\/\//i.test(cUrl) || /^data:image\//i.test(cUrl))){
-   heroEl.style.backgroundImage="linear-gradient(180deg,rgba(46,11,26,.22),rgba(46,11,26,.82)), url('"+cUrl.replace(/'/g,"%27")+"')";
+   heroEl.classList.add('has-custom-cover');
+   heroEl.style.backgroundImage="linear-gradient(180deg,rgba(46,11,26,.18),rgba(46,11,26,.72)), url('"+cUrl.replace(/'/g,"%27")+"')";
    heroEl.style.backgroundSize='cover';
    heroEl.style.backgroundPosition='center';
   }else{
+   heroEl.classList.remove('has-custom-cover');
    heroEl.style.backgroundImage='';
   }
  }
@@ -508,6 +1360,7 @@ function renderCampaignUI(){
   }
  }
 
+ renderHeroAnimation(campaignState.coverAnim || 'none');
  renderWallAndAdminList();
 }
 
@@ -659,12 +1512,54 @@ function populateCampaignForm(){
  var t=document.getElementById('admTitle');
  var s=document.getElementById('admSubtitle');
  var c=document.getElementById('admCoverUrl');
+ var b=document.getElementById('admBarStyle');
+ var tc=document.getElementById('admTextColor');
+ var bgc=document.getElementById('admBgColor');
+ var bga=document.getElementById('admBgAnim');
+ var ca=document.getElementById('admCoverAnim');
+ var fs=document.getElementById('admFontStyle');
+ var bgcp=document.getElementById('admBgColorPicker');
+ var bgm=document.getElementById('admBgMode');
+ var bgpu=document.getElementById('admBgPhotoUrl');
+ var pns=document.getElementById('admPanelStyle');
+ var ovt=document.getElementById('admOverlayTarget');
+ var ovp=document.getElementById('admOverlayPreset');
+ var ovc=document.getElementById('admOverlayCustom');
+ var cdEl=document.getElementById('admCoverDesign');
+ var pdEl=document.getElementById('admPanelDots');
+ var pmEl=document.getElementById('admPhraseMotion');
+ var psEl=document.getElementById('admPhraseSpeed');
+ var piEl=document.getElementById('admPhraseInterval');
+ var pcEl=document.getElementById('admPhraseColor');
+ var pfEl=document.getElementById('admPhraseFont');
+ var tgEl=document.getElementById('admTorchGlow');
  var p=document.getElementById('admPhotoUrl');
  if(g) g.value=campaignState.goal;
  if(e) e.value=campaignState.eyebrow;
  if(t) t.value=campaignState.title;
  if(s) s.value=campaignState.subtitle;
  if(c) c.value=campaignState.coverUrl || '';
+ if(b) b.value=campaignState.barStyle || 'default';
+ if(tc) tc.value=campaignState.textColor || 'classic';
+ if(bgc) bgc.value=campaignState.bgColor || 'blush';
+ if(bga) bga.value=campaignState.bgAnim || 'none';
+ if(ca) ca.value=campaignState.coverAnim || 'none';
+ if(fs) fs.value=campaignState.fontStyle || 'classic';
+ if(bgcp) bgcp.value=campaignState.bgCustomColor || '#fcf3f6';
+ if(bgm) bgm.value=campaignState.bgMode || 'preset';
+ if(bgpu) bgpu.value=campaignState.bgPhotoUrl || '';
+ if(pns) pns.value=campaignState.panelStyle || 'default';
+ if(ovt) ovt.value=campaignState.overlayTarget || 'none';
+ if(ovp) ovp.value=campaignState.overlayPreset || 'hearts';
+ if(ovc) ovc.value=campaignState.overlayCustom || '';
+ if(cdEl) cdEl.value=campaignState.coverDesign || 'default';
+ if(pdEl) pdEl.value=campaignState.panelDots || 'off';
+ if(pmEl) pmEl.value=campaignState.phraseMotion || 'rise';
+ if(psEl) psEl.value=campaignState.phraseSpeed || 'medium';
+ if(piEl) piEl.value=campaignState.phraseInterval || 3;
+ if(pcEl) pcEl.value=campaignState.phraseColor || 'gradient';
+ if(pfEl) pfEl.value=campaignState.phraseFont || 'classic';
+ if(tgEl) tgEl.value=campaignState.torchGlow || 'none';
  if(p) p.value=campaignState.photoUrl || '';
 }
 
@@ -740,6 +1635,27 @@ function saveCampaignSettings(){
  var t=document.getElementById('admTitle');
  var s=document.getElementById('admSubtitle');
  var c=document.getElementById('admCoverUrl');
+ var b=document.getElementById('admBarStyle');
+ var tc=document.getElementById('admTextColor');
+ var bgc=document.getElementById('admBgColor');
+ var bga=document.getElementById('admBgAnim');
+ var ca=document.getElementById('admCoverAnim');
+ var fs=document.getElementById('admFontStyle');
+ var bgcp=document.getElementById('admBgColorPicker');
+ var bgm=document.getElementById('admBgMode');
+ var bgpu=document.getElementById('admBgPhotoUrl');
+ var pns=document.getElementById('admPanelStyle');
+ var ovt=document.getElementById('admOverlayTarget');
+ var ovp=document.getElementById('admOverlayPreset');
+ var ovc=document.getElementById('admOverlayCustom');
+ var cdEl=document.getElementById('admCoverDesign');
+ var pdEl=document.getElementById('admPanelDots');
+ var pmEl=document.getElementById('admPhraseMotion');
+ var psEl=document.getElementById('admPhraseSpeed');
+ var piEl=document.getElementById('admPhraseInterval');
+ var pcEl=document.getElementById('admPhraseColor');
+ var pfEl=document.getElementById('admPhraseFont');
+ var tgEl=document.getElementById('admTorchGlow');
  var p=document.getElementById('admPhotoUrl');
 
  var newGoal=g ? Number(g.value) : 50000;
@@ -753,6 +1669,27 @@ function saveCampaignSettings(){
  campaignState.title=(t && t.value.trim()!=='') ? t.value.trim() : defaultState.title;
  campaignState.subtitle=(s && s.value.trim()!=='') ? s.value.trim() : defaultState.subtitle;
  campaignState.coverUrl=c ? c.value.trim() : '';
+ campaignState.barStyle=b ? b.value : 'default';
+ campaignState.textColor=tc ? tc.value : 'classic';
+ campaignState.bgColor=bgc ? bgc.value : 'blush';
+ campaignState.bgAnim=bga ? bga.value : 'none';
+ campaignState.coverAnim=ca ? ca.value : 'none';
+ campaignState.fontStyle=fs ? fs.value : 'classic';
+ campaignState.bgCustomColor=bgcp ? bgcp.value : '#fcf3f6';
+ campaignState.bgMode=bgm ? bgm.value : 'preset';
+ campaignState.bgPhotoUrl=bgpu ? bgpu.value.trim() : '';
+ campaignState.panelStyle=pns ? pns.value : 'default';
+ campaignState.overlayTarget=ovt ? ovt.value : 'none';
+ campaignState.overlayPreset=ovp ? ovp.value : 'hearts';
+ campaignState.overlayCustom=ovc ? ovc.value.trim() : '';
+ campaignState.coverDesign=cdEl ? cdEl.value : 'default';
+ campaignState.panelDots=pdEl ? pdEl.value : 'off';
+ campaignState.phraseMotion=pmEl ? pmEl.value : 'rise';
+ campaignState.phraseSpeed=psEl ? psEl.value : 'medium';
+ campaignState.phraseInterval=piEl ? Math.max(1,Math.min(30,Number(piEl.value)||3)) : 3;
+ campaignState.phraseColor=pcEl ? pcEl.value : 'gradient';
+ campaignState.phraseFont=pfEl ? pfEl.value : 'classic';
+ campaignState.torchGlow=tgEl ? tgEl.value : 'none';
  campaignState.photoUrl=p ? p.value.trim() : '';
 
  saveCampaignState();
@@ -774,6 +1711,21 @@ function handleCoverFileUpload(input){
   showAdminMessage('adminCampaignStatus','✓ Capa atualizada a partir da tua galeria!');
  };
  reader.readAsDataURL(file);
+}
+
+function handleBgPhotoUpload(input){
+ if(!input || !input.files || !input.files[0]) return;
+ var reader=new FileReader();
+ reader.onload=function(e){
+  var dataUrl=e.target.result;
+  campaignState.bgPhotoUrl=dataUrl;
+  var inp=document.getElementById('admBgPhotoUrl');
+  if(inp) inp.value=dataUrl;
+  saveCampaignState();
+  renderCampaignUI();
+  showAdminMessage('adminCampaignStatus','✓ Foto de fundo carregada!');
+ };
+ reader.readAsDataURL(input.files[0]);
 }
 
 function clearCoverImage(){
@@ -809,6 +1761,27 @@ function importCampaignJson(){
    title:typeof parsed.title==='string' ? parsed.title : defaultState.title,
    subtitle:typeof parsed.subtitle==='string' ? parsed.subtitle : defaultState.subtitle,
    coverUrl:typeof parsed.coverUrl==='string' ? parsed.coverUrl : '',
+   barStyle:typeof parsed.barStyle==='string' ? parsed.barStyle : 'default',
+   textColor:typeof parsed.textColor==='string' ? parsed.textColor : 'classic',
+   bgColor:typeof parsed.bgColor==='string' ? parsed.bgColor : 'blush',
+   bgAnim:typeof parsed.bgAnim==='string' ? parsed.bgAnim : 'none',
+   coverAnim:typeof parsed.coverAnim==='string' ? parsed.coverAnim : 'none',
+   fontStyle:typeof parsed.fontStyle==='string' ? parsed.fontStyle : 'classic',
+   bgMode:typeof parsed.bgMode==='string' ? parsed.bgMode : 'preset',
+   bgCustomColor:typeof parsed.bgCustomColor==='string' ? parsed.bgCustomColor : '#fcf3f6',
+   bgPhotoUrl:typeof parsed.bgPhotoUrl==='string' ? parsed.bgPhotoUrl : '',
+   panelStyle:typeof parsed.panelStyle==='string' ? parsed.panelStyle : 'default',
+   overlayTarget:typeof parsed.overlayTarget==='string' ? parsed.overlayTarget : 'none',
+   overlayPreset:typeof parsed.overlayPreset==='string' ? parsed.overlayPreset : 'hearts',
+   overlayCustom:typeof parsed.overlayCustom==='string' ? parsed.overlayCustom : '',
+   coverDesign:typeof parsed.coverDesign==='string' ? parsed.coverDesign : 'default',
+   panelDots:typeof parsed.panelDots==='string' ? parsed.panelDots : 'off',
+   phraseMotion:typeof parsed.phraseMotion==='string' ? parsed.phraseMotion : 'rise',
+   phraseSpeed:typeof parsed.phraseSpeed==='string' ? parsed.phraseSpeed : 'medium',
+   phraseInterval:Number(parsed.phraseInterval)>0 ? Number(parsed.phraseInterval) : 3,
+   phraseColor:typeof parsed.phraseColor==='string' ? parsed.phraseColor : 'gradient',
+   phraseFont:typeof parsed.phraseFont==='string' ? parsed.phraseFont : 'classic',
+   torchGlow:typeof parsed.torchGlow==='string' ? parsed.torchGlow : 'none',
    photoUrl:typeof parsed.photoUrl==='string' ? parsed.photoUrl : '',
    contributions:Array.isArray(parsed.contributions) ? parsed.contributions : []
   };
@@ -1042,8 +2015,10 @@ function copyText(btn, event){
  });
 }
 
-// Inicializa totais, barra e mural ao carregar
+// Inicializa totais, barra e mural ao carregar e sincroniza com o Firebase
 renderCampaignUI();
+loadStateFromFirebase();
+setInterval(loadStateFromFirebase, 10000);
 </script>
 </body>
 </html>
