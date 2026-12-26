@@ -21,7 +21,7 @@ main{max-width:680px;margin:-22px auto 50px;padding:0 16px;position:relative;z-i
 .amount{font-size:44px;color:var(--deep);margin:8px 0 0}
 .goal{font:13px Arial,sans-serif;color:#7d646f}
 .track{height:12px;background:#f0dfe5;border-radius:20px;overflow:hidden;margin:18px 0 9px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#9e2a55,#d9a66c);border-radius:20px;transition:width .35s ease}
+.fill{height:100%;width:6%;background:linear-gradient(90deg,#9e2a55,#d9a66c);border-radius:20px;transition:width .35s ease}
 .row{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;color:#735763}
 .row strong{color:var(--deep)}
 h2{font-size:23px;font-weight:500;margin:26px 0 8px;color:var(--deep)}
@@ -159,10 +159,10 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
   <input type="radio" name="preset_amount" id="amt-2000" value="2000" class="state-input" onchange="syncPresetValue(2000)">
 
   <div class="kicker">A nossa meta</div>
-  <div class="amount" id="raisedAmount">0 MT</div>
+  <div class="amount" id="raisedAmount">2.788 MT</div>
   <div class="goal" id="goalLabel">arrecadados de 50.000 MT</div>
-  <div class="track" id="progressTrack" role="progressbar" aria-label="Progresso da campanha" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
-  <div class="row"><span id="percentLabel">0% alcançado</span><strong id="confirmedCountLabel">0 contribuições confirmadas</strong></div>
+  <div class="track" id="progressTrack" role="progressbar" aria-label="Progresso da campanha" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="2788"><div class="fill" id="progressFill"></div></div>
+  <div class="row"><span id="percentLabel">6% alcançado</span><strong id="confirmedCountLabel">4 contribuições confirmadas</strong></div>
 
   <h2>Queres contribuir? ✨</h2>
   <p class="note">Escolhe um valor abaixo ou escreve quanto desejas oferecer, deixa uma mensagem e escolhe o teu meio de pagamento.</p>
@@ -181,10 +181,10 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
   <input id="custom" type="number" min="1" step="1" placeholder="Ex.: 750" oninput="clearPresetRadios()">
 
   <label class="field-label" for="sender">O teu nome (ou parentesco)</label>
-  <input id="sender" type="text" placeholder="Ex.: Tia Lizete, Primo Carlos...">
+  <input id="sender" type="text" placeholder="Ex.: Tia Lizete, Primo Carlos..." oninput="updateRevealDetails()">
 
   <label class="field-label" for="wish">Deixa uma mensagem de aniversário / ano novo (opcional)</label>
-  <textarea id="wish" placeholder="Feliz aniversário Mónica! Que 2027 seja um ano abençoado..."></textarea>
+  <textarea id="wish" placeholder="Feliz aniversário Mónica! Que 2027 seja um ano abençoado..." oninput="updateRevealDetails()"></textarea>
 
   <label class="field-label" for="method">Meio de pagamento</label>
   <select id="method" onchange="onMethodChange()">
@@ -199,8 +199,6 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
   <div class="inline-alert" id="inlineAlert">Por favor, escolhe ou escreve um valor válido em MT e selecciona o meio de pagamento.</div>
 
   <div class="payment-reveal" id="paymentReveal">
-   
-
    <h2 style="margin-top:0">Como podes contribuir</h2>
    <p class="note">Escolhe um dos métodos abaixo e toca em <strong>Copiar</strong> para transferir sem erros.</p>
 
@@ -271,7 +269,7 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
     <div class="confirm-kicker">Dados copiados • Falta só enviar o comprovativo</div>
     <div class="confirm-title" id="confirmTitle">Dados prontos para transferires</div>
     <p class="confirm-text" id="confirmText">Nota: Depois de transferir, podes enviar o comprovativo pelo WhatsApp para confirmação rápida. O progresso na barra sobe automaticamente assim que cada contribuição for confirmada.</p>
-    <a class="wa-btn" id="waLink" href="https://wa.me/258840135879?text=Ol%C3%A1!%20Acabei%20de%20copiar%20os%20dados%20no%20My%20Birthday%20Present.%20Segue%20o%20comprovativo!" target="_blank" rel="noopener">Enviar comprovativo no WhatsApp 📲</a>
+    <a class="wa-btn" id="waLink" href="https://wa.me/258840135879?text=Ol%C3%A1!%20Acabei%20de%20copiar%20os%20dados%20no%20My%20Birthday%20Present.%20Segue%20o%20comprovativo!" target="_blank" rel="noopener">Enviar mensagem & comprovativo no WhatsApp 📲</a>
    </div>
   </div>
 
@@ -380,7 +378,7 @@ footer{text-align:center;padding:0 20px 35px;color:#8a6575;font:12px Arial,sans-
 <script>
 // Senha padrao do painel de administracao (podes alterar aqui se quiseres)
 var ADMIN_PASSCODE='2026';
-var STORAGE_KEY='my_birthday_present_state_v1';
+var STORAGE_KEY='my_birthday_present_state_v5';
 var adminUnlocked=false;
 
 var defaultState={
@@ -389,7 +387,12 @@ var defaultState={
  title:'My Birthday Present 🎀',
  subtitle:'Uma ajudinha para tornar o meu dia ainda mais especial. Cada contribuição conta — obrigada por fazeres parte!',
  photoUrl:'',
- contributions:[]
+ contributions:[
+  { id:'c_1', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
+  { id:'c_2', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
+  { id:'c_3', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' },
+  { id:'c_4', amount:697, sender:'Contribuição confirmada', wish:'', dateLabel:'26 dez 2026' }
+ ]
 };
 
 var campaignState=loadCampaignState();
@@ -801,6 +804,10 @@ function highlightMethod(method){
 function updateRevealDetails(){
  var amount=getChosenAmount();
  var method=getChosenMethod();
+ var senderEl=document.getElementById('sender');
+ var wishEl=document.getElementById('wish');
+ var sender=senderEl ? senderEl.value.trim() : '';
+ var wish=wishEl ? wishEl.value.trim() : '';
  var title=document.getElementById('confirmTitle');
  var waLink=document.getElementById('waLink');
 
@@ -819,11 +826,15 @@ function updateRevealDetails(){
  }
 
  if(waLink){
-  var msgText='Olá! Acabei de fazer uma contribuição';
-  if(amount>0) msgText+=' de '+amount.toLocaleString('pt-PT')+' MT';
-  if(method) msgText+=' via '+method;
-  msgText+=' no My Birthday Present. Segue o comprovativo!';
-  waLink.href='https://wa.me/258840135879?text='+encodeURIComponent(msgText);
+  var linhas=[
+   'Olá Mónica! Acabei de fazer uma contribuição no My Birthday Present:',
+   '• Valor: '+(amount>0 ? amount.toLocaleString('pt-PT')+' MT' : 'a confirmar'),
+   '• Meio: '+(method || 'a confirmar'),
+   '• Nome / parentesco: '+(sender || 'não informado'),
+   '• Mensagem: '+(wish || '(sem mensagem)'),
+   'Segue o comprovativo!'
+  ];
+  waLink.href='https://wa.me/258840135879?text='+encodeURIComponent(linhas.join('\n'));
  }
 }
 
